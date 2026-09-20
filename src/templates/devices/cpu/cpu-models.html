@@ -1,0 +1,111 @@
+{% extends 'layouts/list_filter_layout.html' %}
+{% load crispy_forms_tags %}
+
+{% block side %}
+    <form hx-get="{{ request.path }}"
+          hx-target="#cpu-table"
+          hx-swap="innerHTML"
+          hx-trigger="keyup changed delay:300ms from:input[type=text],
+                      change from:input[type=checkbox],
+                      change from:input[type=number]"
+          class="p-2 mb-4"
+          style="max-height: calc(100vh - 6rem); overflow-y: auto; overflow-x: hidden;"
+          id="filter-form"
+    >
+        <a href="{{ request.path }}" class="btn btn-secondary w-100 mb-4">
+            <i class="fa fa-fw fa-undo me-2"></i>Сбросить фильтры
+        </a>
+        {{ filter.form.search|as_crispy_field }}
+        {{ filter.form.vendor|as_crispy_field }}
+        {{ filter.form.socket|as_crispy_field }}
+        {{ filter.form.memory_type|as_crispy_field }}
+        {{ filter.form.segment|as_crispy_field }}
+        {{ filter.form.cores|as_crispy_field }}
+        {{ filter.form.threads|as_crispy_field }}
+        {{ filter.form.base_frequency_mhz|as_crispy_field }}
+        {{ filter.form.max_frequency_mhz|as_crispy_field }}
+        {{ filter.form.l3_cache_mb|as_crispy_field }}
+        {{ filter.form.memory_speed_mts|as_crispy_field }}
+    </form>
+{% endblock %}
+
+{% block content_title %}
+    Модели процессоров
+{% endblock %}
+
+{% block options %}
+    <span class="badge bg-dark fs-sm py-2 px-3 me-4" id="cpu-total">Количество: {{ total }}</span>
+{% endblock %}
+
+{% block table %}
+    <table class="table">
+        <thead>
+        <tr>
+            <th>№</th>
+            <th>Модель</th>
+            <th>Ядра/Потоки</th>
+            <th>Базовая частота (МГц)</th>
+            <th>Макс. частота (МГц)</th>
+            <th>Сегмент</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody id="cpu-table">
+        {% partialdef filtering inline %}
+            {% for cpu in objects %}
+                {% if forloop.last and objects.has_next %}
+                    <tr hx-get="{% url 'devices:cpu-models' %}?page={{ objects.next_page_number }}"
+                        hx-trigger="revealed"
+                        hx-swap="afterend"
+                        hx-include="#filter-form">
+                        {% else %}
+                    <tr id="cpu-{{ cpu.pk }}">
+                {% endif %}
+            <td>
+                {% with start_index=objects.start_index %}
+                    {{ start_index|add:forloop.counter0 }}
+                {% endwith %}
+            </td>
+            <td>
+                <a href="{{ cpu.get_absolute_url }}"
+                   hx-get="{% url 'devices:cpu-model-detail' cpu.pk %}"
+                   hx-target="#cpu-modal-placeholder"
+                   hx-swap="innerHTML">
+                    {{ cpu }}
+                </a>
+            </td>
+            <td>{{ cpu.cores }}/{{ cpu.threads }}</td>
+            <td>{{ cpu.base_frequency_mhz }}</td>
+            <td>{{ cpu.max_frequency_mhz|default:"—" }}</td>
+            <td>{{ cpu.get_segment_display }}</td>
+            <!-- Actions with item -->
+            <td class="text-center">
+                <div class="btn-group">
+                    <a href="#"
+                       class="btn btn-sm btn-alt-secondary"
+                       data-bs-toggle="tooltip"
+                       title="Редактировать">
+                        <i class="fa fa-fw fa-pencil-alt"></i>
+                    </a>
+                    <button class="btn btn-sm btn-alt-secondary"
+                            hx-post="#"
+                            hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                            hx-target="#cpu-{{ cpu.pk }}"
+                            hx-swap="outerHTML"
+                            hx-confirm="Вы уверены, что хотите удалить модель процессора {{ cpu }}?"
+                            data-bs-toggle="tooltip"
+                            title="Удалить">
+                        <i class="fa fa-fw fa-times"></i>
+                    </button>
+                </div>
+            </td>
+            </tr>
+            {% endfor %}
+            {% if request.htmx %}
+                <span id="cpu-total" hx-swap-oob="innerHTML">Количество: {{ total }}</span>
+            {% endif %}
+        {% endpartialdef filtering %}
+        </tbody>
+    </table>
+    <div id="cpu-modal-placeholder"></div>
+{% endblock %}

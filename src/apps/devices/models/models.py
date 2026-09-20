@@ -33,6 +33,7 @@ class DeviceModel(models.Model):
     part_number = models.CharField(
         max_length=100,
         verbose_name=_("Парт-номер"),
+        # blank=True,
         help_text=_("Уникален в рамках производителя"),
     )
     production_year = models.PositiveSmallIntegerField(

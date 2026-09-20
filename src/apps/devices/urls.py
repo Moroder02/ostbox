@@ -12,4 +12,8 @@ urlpatterns = [
     # Disks
     path('disk-models/', views.disk_model_list, name='disk-model-list'),
     path('disks/', views.disk_list, name='disk-list'),
+
+    # CPU
+    path('cpu-models/', views.cpu_model_list, name='cpu-models'),
+    path('cpu-models/<int:pk>/', views.cpu_model_detail, name='cpu-model-detail'),
 ]

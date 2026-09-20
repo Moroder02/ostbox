@@ -118,7 +118,7 @@ class ProcessorModel(models.Model):
             })
 
     def __str__(self):
-        parts = [self.vendor, self.model_name]
+        parts = [self.vendor.name, self.model_name]
         if self.cores:
             parts.append(f"{self.cores}C/{self.threads}T")
         return " ".join(parts)

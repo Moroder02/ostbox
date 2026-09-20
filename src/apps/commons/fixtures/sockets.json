@@ -1,0 +1,206 @@
+[
+  {
+    "model": "commons.socket",
+    "pk": 1,
+    "fields": {
+      "name": "AM5",
+      "full_name": "AMD Socket AM5",
+      "socket_type": "LGA",
+      "vendor": "AMD",
+      "release_year": 2022,
+      "description": "Сокет для процессоров AMD Ryzen 7000 серии"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 2,
+    "fields": {
+      "name": "LGA2011-3",
+      "full_name": "Intel LGA 2011-3",
+      "socket_type": "LGA",
+      "vendor": "INTEL",
+      "release_year": 2014,
+      "description": "Сокет для процессоров Intel Xeon E5 v3/v4"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 3,
+    "fields": {
+      "name": "LGA2011",
+      "full_name": "Intel LGA 2011",
+      "socket_type": "LGA",
+      "vendor": "INTEL",
+      "release_year": 2011,
+      "description": "Сокет для процессоров Intel Xeon E5"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 4,
+    "fields": {
+      "name": "LGA1567",
+      "full_name": "Intel LGA 1567",
+      "socket_type": "LGA",
+      "vendor": "INTEL",
+      "release_year": 2010,
+      "description": "Сокет для процессоров Intel Xeon 7500 серии"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 5,
+    "fields": {
+      "name": "LGA771",
+      "full_name": "Intel LGA 771",
+      "socket_type": "LGA",
+      "vendor": "INTEL",
+      "release_year": 2006,
+      "description": "Сокет для процессоров Intel Xeon 5000 серии"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 6,
+    "fields": {
+      "name": "LGA3647",
+      "full_name": "Intel LGA 3647",
+      "socket_type": "LGA",
+      "vendor": "INTEL",
+      "release_year": 2017,
+      "description": "Сокет для процессоров Intel Xeon Scalable"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 7,
+    "fields": {
+      "name": "G34",
+      "full_name": "AMD Socket G34",
+      "socket_type": "LGA",
+      "vendor": "AMD",
+      "release_year": 2010,
+      "description": "Сокет для процессоров AMD Opteron 6000 серии"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 8,
+    "fields": {
+      "name": "LGA1155",
+      "full_name": "Intel LGA 1155",
+      "socket_type": "LGA",
+      "vendor": "INTEL",
+      "release_year": 2011,
+      "description": "Сокет для процессоров Intel Xeon E3 v1/v2"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 9,
+    "fields": {
+      "name": "LGA1366",
+      "full_name": "Intel LGA 1366",
+      "socket_type": "LGA",
+      "vendor": "INTEL",
+      "release_year": 2008,
+      "description": "Сокет для процессоров Intel Xeon 5500/5600 серии"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 10,
+    "fields": {
+      "name": "LGA1151",
+      "full_name": "Intel LGA 1151",
+      "socket_type": "LGA",
+      "vendor": "INTEL",
+      "release_year": 2015,
+      "description": "Сокет для процессоров Intel Core 9-го поколения"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 11,
+    "fields": {
+      "name": "LGA4677",
+      "full_name": "Intel LGA 4677",
+      "socket_type": "LGA",
+      "vendor": "INTEL",
+      "release_year": 2023,
+      "description": "Сокет для процессоров Intel Xeon Scalable 4-го поколения"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 12,
+    "fields": {
+      "name": "F",
+      "full_name": "AMD Socket F (1207)",
+      "socket_type": "LGA",
+      "vendor": "AMD",
+      "release_year": 2006,
+      "description": "Сокет для процессоров AMD Opteron 2000 серии"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 13,
+    "fields": {
+      "name": "LGA1150",
+      "full_name": "Intel LGA 1150",
+      "socket_type": "LGA",
+      "vendor": "INTEL",
+      "release_year": 2013,
+      "description": "Сокет для процессоров Intel Core 4-го поколения"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 14,
+    "fields": {
+      "name": "SP3",
+      "full_name": "AMD Socket SP3",
+      "socket_type": "LGA",
+      "vendor": "AMD",
+      "release_year": 2017,
+      "description": "Сокет для процессоров AMD EPYC 7000 серии"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 15,
+    "fields": {
+      "name": "BGA1667",
+      "full_name": "Intel BGA 1667",
+      "socket_type": "BGA",
+      "vendor": "INTEL",
+      "release_year": 2015,
+      "description": "Сокет для встраиваемых процессоров Intel Pentium D"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 16,
+    "fields": {
+      "name": "478",
+      "full_name": "Intel Socket 478",
+      "socket_type": "PGA",
+      "vendor": "INTEL",
+      "release_year": 2001,
+      "description": "Сокет для процессоров Intel Pentium 4"
+    }
+  },
+  {
+    "model": "commons.socket",
+    "pk": 17,
+    "fields": {
+      "name": "SP5",
+      "full_name": "AMD Socket SP5",
+      "socket_type": "LGA",
+      "vendor": "AMD",
+      "release_year": 2023,
+      "description": "Сокет для процессоров AMD EPYC 9000 серии"
+    }
+  }
+]

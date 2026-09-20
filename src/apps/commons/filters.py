@@ -2,7 +2,8 @@ import django_filters
 from django import forms
 from django.db.models import Q
 
-from .models import Vendor, ProductionCountry, Countries
+# from .models import Vendor, ProductionCountry, Countries
+from .models import Vendor, Countries
 
 
 class VendorFilter(django_filters.FilterSet):
@@ -15,13 +16,13 @@ class VendorFilter(django_filters.FilterSet):
             'placeholder': 'Поиск вендора..',
         })
     )
-    production_type = django_filters.ChoiceFilter(
-        choices=ProductionCountry,
-        field_name='production',
-        lookup_expr='iexact',
-        empty_label='Любое',
-        widget=forms.Select(attrs={'class': 'form-control mb-3'})
-    )
+    # production_type = django_filters.ChoiceFilter(
+    #     choices=ProductionCountry,
+    #     field_name='production',
+    #     lookup_expr='iexact',
+    #     empty_label='Любое',
+    #     widget=forms.Select(attrs={'class': 'form-control mb-3'})
+    # )
 
     country = django_filters.MultipleChoiceFilter(
         choices=Countries,
@@ -34,7 +35,7 @@ class VendorFilter(django_filters.FilterSet):
 
     class Meta:
         model = Vendor
-        fields = ('search', 'production_type', 'country')
+        fields = ('search', 'country')
 
     def filter_search(self, queryset, name, value):
         if not value:

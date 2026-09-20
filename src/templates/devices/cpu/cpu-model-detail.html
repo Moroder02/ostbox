@@ -1,0 +1,153 @@
+{% partialdef modal %}
+    <div class="modal fade" id="processor_model_detail_{{ cpu.pk }}" tabindex="-1"
+         aria-labelledby="processor-model-detail-title-{{ cpu.pk }}" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="processor-model-detail-title-{{ cpu.pk }}">
+                        <i class="fa fa-microchip me-2 text-primary"></i>{{ cpu }}
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <h6 class="text-muted fs-sm fw-bold text-uppercase mb-3">Основные характеристики</h6>
+                            <dl class="row mb-0">
+                                <dt class="col-sm-5">Производитель</dt>
+                                <dd class="col-sm-7">{{ cpu.vendor.name }}</dd>
+                                <dt class="col-sm-5">Страна</dt>
+                                <dd class="col-sm-7">{{ cpu.vendor.get_country_display|default:"—" }}</dd>
+                                <dt class="col-sm-5">Модель</dt>
+                                <dd class="col-sm-7">{{ cpu.model_name }}</dd>
+                                <dt class="col-sm-5">Part Number</dt>
+                                <dd class="col-sm-7">{{ cpu.part_number|default:"—" }}</dd>
+                                <dt class="col-sm-5">Сегмент</dt>
+                                <dd class="col-sm-7">
+                                    {% if cpu.segment %}
+                                        <span class="badge bg-primary">{{ cpu.get_segment_display }}</span>
+                                    {% else %}—{% endif %}
+                                </dd>
+                            </dl>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted fs-sm fw-bold text-uppercase mb-3">Сокет</h6>
+                            <dl class="row mb-0">
+                                <dt class="col-sm-5">Название</dt>
+                                <dd class="col-sm-7">{{ cpu.socket.name }}</dd>
+                                <dt class="col-sm-5">Полное название</dt>
+                                <dd class="col-sm-7">{{ cpu.socket.full_name|default:"—" }}</dd>
+                                <dt class="col-sm-5">Тип</dt>
+                                <dd class="col-sm-7">{{ cpu.socket.get_socket_type_display|default:"—" }}</dd>
+                                <dt class="col-sm-5">Год выпуска</dt>
+                                <dd class="col-sm-7">{{ cpu.socket.release_year|default_if_none:"—" }}</dd>
+                            </dl>
+                        </div>
+                        <div class="col-12">
+                            <h6 class="text-muted fs-sm fw-bold text-uppercase mb-3">Производительность и память</h6>
+                            <div class="table-responsive">
+                                <table class="table table-striped mb-0">
+                                    <tbody>
+                                    <tr>
+                                        <th class="w-25">Ядра / потоки</th>
+                                        <td>{{ cpu.cores }} / {{ cpu.threads }}</td>
+                                        <th class="w-25">Кэш L3</th>
+                                        <td>{{ cpu.l3_cache_mb|default_if_none:"—" }} МБ</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Базовая частота</th>
+                                        <td>{{ cpu.base_frequency_mhz }} МГц</td>
+                                        <th>Макс. частота (Turbo)</th>
+                                        <td>{{ cpu.max_frequency_mhz|default_if_none:"—" }} МГц</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Тип памяти</th>
+                                        <td>{{ cpu.get_memory_type_display }}</td>
+                                        <th>Скорость памяти</th>
+                                        <td>{{ cpu.memory_speed_mts|default_if_none:"—" }} MT/s</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <h6 class="text-muted fs-sm fw-bold text-uppercase mb-3">
+                                Установлен на устройствах
+                                {% if installations %}
+                                    <span class="badge bg-primary ms-1">{{ installations|length }}</span>
+                                {% endif %}
+                            </h6>
+                            {% if installations %}
+                                <div class="table-responsive">
+                                    <table class="table table-striped mb-0">
+                                        <thead>
+                                        <tr>
+                                            <th>Устройство</th>
+                                            <th>Инв. номер</th>
+                                            <th>IP управления</th>
+                                            <th>Статус устройства</th>
+                                            <th>Процессоры модели (S/N)</th>
+                                            <th class="text-center">Кол-во</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        {% for device, procs in installations %}
+                                            <tr>
+                                                <td><a href="{{ device.get_absolute_url }}">{{ device }}</a></td>
+                                                <td>{{ device.inventory_number|default:"—" }}</td>
+                                                <td>{{ device.management_ip|default:"—" }}</td>
+                                                <td>{{ device.get_status_display }}</td>
+                                                <td>
+                                                    {% for p in procs %}
+                                                        <span class="badge me-1
+                                                        {% if p.status == 'FAULTY' %}bg-danger
+                                                        {% elif p.status == 'ACTIVE' %}bg-success
+                                                        {% else %}bg-secondary{% endif %}"
+                                                              title="
+                                                                      {{ p.get_status_display }}{% if p.stepping %}, степпинг: {{ p.stepping }}{% endif %}">
+                                                        {{ p.serial_number|default:"б/н" }}
+                                                    </span>
+                                                    {% endfor %}
+                                                </td>
+                                                <td class="text-center">{{ procs|length }}</td>
+                                            </tr>
+                                        {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            {% else %}
+                                <div class="alert alert-light border mb-0">
+                                    <i class="fa fa-info-circle me-1"></i>
+                                    Процессоры данной модели не установлены ни на одно устройство.
+                                </div>
+                            {% endif %}
+                            {% if spare %}
+                                <div class="text-muted fs-sm mt-2">
+                                    <i class="fa fa-box me-1"></i>
+                                    В резерве (не установлены): {{ spare|length }} шт. —
+                                    {% for p in spare %}
+                                        {{ p.serial_number|default:"б/н" }}{% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-alt-secondary" data-bs-dismiss="modal">
+                        <i class="fa fa-fw fa-times me-1"></i>Закрыть
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const modalEl = document.getElementById('processor_model_detail_{{ cpu.pk }}');
+            const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+            modal.show();
+            // После закрытия убираем модалку из DOM — повторный клик загрузит свежие данные
+            modalEl.addEventListener('hidden.bs.modal', () => modalEl.remove(), {once: true});
+        })();
+    </script>
+{% endpartialdef %}

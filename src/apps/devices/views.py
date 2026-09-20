@@ -1,12 +1,11 @@
 from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator
 from django.conf import settings
-from django.db.models import Sum, Q
-from collections import Counter, defaultdict
+from collections import Counter
 from django.db.models import Prefetch
 
-from .filters import DeviceFilter, DiskModelFilter, DiskFilter
-from .models import Device, DiskModel, Disk, Processor, RAM, PhysicalNetworkPort
+from .filters import DeviceFilter, DiskModelFilter, DiskFilter, ProcessorModelFilter
+from .models import Device, DiskModel, Disk, Processor, RAM, PhysicalNetworkPort, ProcessorModel
 from apps.commons.models import DeviceKind
 
 
@@ -208,3 +207,62 @@ def disk_model_list(request):
     if request.htmx:
         return render(request, 'devices/disk/disk-model-list.html#filtering', context)
     return render(request, 'devices/disk/disk-model-list.html', context)
+
+
+def cpu_model_list(request):
+    queryset = ProcessorModel.objects.select_related(
+        'vendor',
+        'socket',
+    ).order_by('vendor', 'model_name')
+
+    filters = ProcessorModelFilter(request.GET, queryset=queryset)
+    paginator = Paginator(filters.qs, settings.PAGE_SIZE)
+    page = request.GET.get('page', 1)
+
+    context = {
+        'objects': paginator.page(page),
+        'filter': filters,
+        'title': 'Модели процессоров',
+        'total': paginator.count,
+    }
+
+    if request.htmx:
+        return render(request, 'devices/cpu/cpu-models.html#filtering', context)
+    return render(request, 'devices/cpu/cpu-models.html', context)
+
+
+def cpu_model_detail(request, pk):
+    cpu = get_object_or_404(
+        ProcessorModel.objects
+        .select_related('vendor', 'socket')
+        .prefetch_related(
+            Prefetch(
+                'physical_processors',
+                queryset=Processor.objects.select_related(
+                    'device',
+                    'device__device_model',
+                    'device__device_model__vendor',
+                ).order_by('device_id', 'serial_number'),
+            ),
+        ),
+        pk=pk,
+    )
+
+    # Группировка физических процессоров по устройству установки
+    installed = {}   # Device -> [Processor, ...]
+    spare = []       # не установлены (ЗИП)
+    for proc in cpu.physical_processors.all():
+        if proc.device_id is None:
+            spare.append(proc)
+        else:
+            installed.setdefault(proc.device, []).append(proc)
+
+    return render(
+        request,
+        'devices/cpu/cpu-model-detail.html#modal',
+        {
+            'cpu': cpu,
+            'installations': installed.items(),   # [(device, [procs]), ...]
+            'spare': spare,
+        },
+    )

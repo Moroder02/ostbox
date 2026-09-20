@@ -50,9 +50,9 @@ class PortStatus(models.TextChoices):
     FAULTY = "faulty", _("Неисправен")
 
 
-class ProductionCountry(models.TextChoices):
-    FOREIGN = "foreign", _("За рубежом")
-    DOMESTIC = "domestic", _("Отечественный")
+# class ProductionCountry(models.TextChoices):
+#     FOREIGN = "foreign", _("За рубежом")
+#     DOMESTIC = "domestic", _("Отечественный")
 
 
 class Countries(models.TextChoices):
@@ -88,10 +88,6 @@ class Vendor(models.Model):
     name = models.CharField(
         max_length=100,
         verbose_name=_("Название"),
-    )
-    production = models.CharField(
-        choices=ProductionCountry,
-        max_length=100,
     )
     country = models.CharField(
         choices=Countries,

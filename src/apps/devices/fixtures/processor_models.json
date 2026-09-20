@@ -1,0 +1,650 @@
+[
+  {
+    "model": "devices.processormodel",
+    "pk": 1,
+    "fields": {
+      "vendor": 1,
+      "model_name": "Ryzen 9 7950X",
+      "part_number": "100-100000514WOF",
+      "socket": 1,
+      "cores": 16,
+      "threads": 32,
+      "base_frequency_mhz": 4500,
+      "max_frequency_mhz": 5700,
+      "l3_cache_mb": 64,
+      "memory_type": "DDR5",
+      "memory_speed_mts": 5200,
+      "segment": "DESKTOP"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 2,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E5-2630v4",
+      "part_number": "SR2R7",
+      "socket": 2,
+      "cores": 10,
+      "threads": 20,
+      "base_frequency_mhz": 2200,
+      "max_frequency_mhz": 3100,
+      "l3_cache_mb": 25,
+      "memory_type": "DDR4",
+      "memory_speed_mts": 2400,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 3,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E5-2680v4",
+      "part_number": "SR2N7",
+      "socket": 2,
+      "cores": 14,
+      "threads": 28,
+      "base_frequency_mhz": 2400,
+      "max_frequency_mhz": 3300,
+      "l3_cache_mb": 35,
+      "memory_type": "DDR4",
+      "memory_speed_mts": 2400,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 4,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E5-2620",
+      "part_number": "SR0L3",
+      "socket": 3,
+      "cores": 6,
+      "threads": 12,
+      "base_frequency_mhz": 2000,
+      "max_frequency_mhz": 2500,
+      "l3_cache_mb": 15,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1600,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 5,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E7520",
+      "part_number": "SLBRK",
+      "socket": 4,
+      "cores": 4,
+      "threads": 8,
+      "base_frequency_mhz": 1866,
+      "max_frequency_mhz": null,
+      "l3_cache_mb": 18,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1066,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 6,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E5410",
+      "part_number": "SLAEK",
+      "socket": 5,
+      "cores": 4,
+      "threads": 4,
+      "base_frequency_mhz": 2333,
+      "max_frequency_mhz": null,
+      "l3_cache_mb": 12,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1333,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 7,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon Gold 6128",
+      "part_number": "SR3J4",
+      "socket": 6,
+      "cores": 6,
+      "threads": 12,
+      "base_frequency_mhz": 3400,
+      "max_frequency_mhz": 3700,
+      "l3_cache_mb": 19,
+      "memory_type": "DDR4",
+      "memory_speed_mts": 2666,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 8,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon Silver 4214R",
+      "part_number": "SRF6D",
+      "socket": 6,
+      "cores": 12,
+      "threads": 24,
+      "base_frequency_mhz": 2400,
+      "max_frequency_mhz": 3500,
+      "l3_cache_mb": 16,
+      "memory_type": "DDR4",
+      "memory_speed_mts": 2400,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 9,
+    "fields": {
+      "vendor": 1,
+      "model_name": "Opteron 6376",
+      "part_number": "OS6376WKTGGHK",
+      "socket": 7,
+      "cores": 16,
+      "threads": 16,
+      "base_frequency_mhz": 2300,
+      "max_frequency_mhz": 3200,
+      "l3_cache_mb": 16,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1866,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 10,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E3-1220",
+      "part_number": "SR033",
+      "socket": 8,
+      "cores": 4,
+      "threads": 4,
+      "base_frequency_mhz": 3100,
+      "max_frequency_mhz": 3400,
+      "l3_cache_mb": 8,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1333,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 11,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E5335",
+      "part_number": "SLAC7",
+      "socket": 5,
+      "cores": 4,
+      "threads": 4,
+      "base_frequency_mhz": 2000,
+      "max_frequency_mhz": null,
+      "l3_cache_mb": 8,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1333,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 12,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E5630",
+      "part_number": "SLBVB",
+      "socket": 9,
+      "cores": 4,
+      "threads": 8,
+      "base_frequency_mhz": 2533,
+      "max_frequency_mhz": 2800,
+      "l3_cache_mb": 12,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1066,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 13,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E3-1220v2",
+      "part_number": "SR0PQ",
+      "socket": 8,
+      "cores": 4,
+      "threads": 4,
+      "base_frequency_mhz": 3100,
+      "max_frequency_mhz": 3500,
+      "l3_cache_mb": 8,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1600,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 14,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E5-2630",
+      "part_number": "SR0L1",
+      "socket": 3,
+      "cores": 6,
+      "threads": 12,
+      "base_frequency_mhz": 2300,
+      "max_frequency_mhz": 2800,
+      "l3_cache_mb": 15,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1600,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 15,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon X5650",
+      "part_number": "SLBV3",
+      "socket": 9,
+      "cores": 6,
+      "threads": 12,
+      "base_frequency_mhz": 2666,
+      "max_frequency_mhz": 3066,
+      "l3_cache_mb": 12,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1333,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 16,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon Silver 4210",
+      "part_number": "SRF6C",
+      "socket": 6,
+      "cores": 10,
+      "threads": 20,
+      "base_frequency_mhz": 2200,
+      "max_frequency_mhz": 3200,
+      "l3_cache_mb": 13,
+      "memory_type": "DDR4",
+      "memory_speed_mts": 2400,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 17,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon Gold 6246",
+      "part_number": "SRF5J",
+      "socket": 6,
+      "cores": 12,
+      "threads": 24,
+      "base_frequency_mhz": 3300,
+      "max_frequency_mhz": 4200,
+      "l3_cache_mb": 24,
+      "memory_type": "DDR4",
+      "memory_speed_mts": 2933,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 18,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon Gold 6246R",
+      "part_number": "SRGZL",
+      "socket": 6,
+      "cores": 16,
+      "threads": 32,
+      "base_frequency_mhz": 3400,
+      "max_frequency_mhz": 4100,
+      "l3_cache_mb": 35,
+      "memory_type": "DDR4",
+      "memory_speed_mts": 2933,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 19,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon Gold 5218",
+      "part_number": "SRF4V",
+      "socket": 6,
+      "cores": 16,
+      "threads": 32,
+      "base_frequency_mhz": 2300,
+      "max_frequency_mhz": 3900,
+      "l3_cache_mb": 22,
+      "memory_type": "DDR4",
+      "memory_speed_mts": 2666,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 20,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon Silver 4110",
+      "part_number": "SR3GH",
+      "socket": 6,
+      "cores": 8,
+      "threads": 16,
+      "base_frequency_mhz": 2100,
+      "max_frequency_mhz": 3000,
+      "l3_cache_mb": 11,
+      "memory_type": "DDR4",
+      "memory_speed_mts": 2400,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 21,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E5645",
+      "part_number": "SLBWZ",
+      "socket": 9,
+      "cores": 6,
+      "threads": 12,
+      "base_frequency_mhz": 2400,
+      "max_frequency_mhz": 2667,
+      "l3_cache_mb": 12,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1066,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 22,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Core i9-9900KF",
+      "part_number": "BX80684I99900KF",
+      "socket": 10,
+      "cores": 8,
+      "threads": 16,
+      "base_frequency_mhz": 3600,
+      "max_frequency_mhz": 5000,
+      "l3_cache_mb": 16,
+      "memory_type": "DDR4",
+      "memory_speed_mts": 2666,
+      "segment": "DESKTOP"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 23,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon Gold 6442Y",
+      "part_number": "SRMNX",
+      "socket": 11,
+      "cores": 24,
+      "threads": 48,
+      "base_frequency_mhz": 2600,
+      "max_frequency_mhz": 4000,
+      "l3_cache_mb": 60,
+      "memory_type": "DDR5",
+      "memory_speed_mts": 4800,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 24,
+    "fields": {
+      "vendor": 1,
+      "model_name": "Opteron 2214",
+      "part_number": "OSP2214GAA6CQ",
+      "socket": 12,
+      "cores": 2,
+      "threads": 2,
+      "base_frequency_mhz": 2200,
+      "max_frequency_mhz": null,
+      "l3_cache_mb": null,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 667,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 25,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Core i5-4570",
+      "part_number": "BX80646I54570",
+      "socket": 13,
+      "cores": 4,
+      "threads": 4,
+      "base_frequency_mhz": 3200,
+      "max_frequency_mhz": 3600,
+      "l3_cache_mb": 6,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1600,
+      "segment": "DESKTOP"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 26,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E5-2670",
+      "part_number": "SR0KX",
+      "socket": 3,
+      "cores": 8,
+      "threads": 16,
+      "base_frequency_mhz": 2600,
+      "max_frequency_mhz": 3300,
+      "l3_cache_mb": 20,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1600,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 27,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E5506",
+      "part_number": "SLBF8",
+      "socket": 9,
+      "cores": 4,
+      "threads": 4,
+      "base_frequency_mhz": 2133,
+      "max_frequency_mhz": null,
+      "l3_cache_mb": 4,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 800,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 28,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E5640",
+      "part_number": "SLBVC",
+      "socket": 9,
+      "cores": 4,
+      "threads": 8,
+      "base_frequency_mhz": 2666,
+      "max_frequency_mhz": 2933,
+      "l3_cache_mb": 12,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1066,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 29,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon Gold 5215",
+      "part_number": "SRF63",
+      "socket": 6,
+      "cores": 10,
+      "threads": 20,
+      "base_frequency_mhz": 2500,
+      "max_frequency_mhz": 3400,
+      "l3_cache_mb": 13,
+      "memory_type": "DDR4",
+      "memory_speed_mts": 2666,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 30,
+    "fields": {
+      "vendor": 1,
+      "model_name": "EPYC 7402",
+      "part_number": "100-000000046",
+      "socket": 14,
+      "cores": 24,
+      "threads": 48,
+      "base_frequency_mhz": 2800,
+      "max_frequency_mhz": 3350,
+      "l3_cache_mb": 128,
+      "memory_type": "DDR4",
+      "memory_speed_mts": 3200,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 31,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Pentium D1517",
+      "part_number": "SR33B",
+      "socket": 15,
+      "cores": 4,
+      "threads": 8,
+      "base_frequency_mhz": 1600,
+      "max_frequency_mhz": 2200,
+      "l3_cache_mb": 6,
+      "memory_type": "DDR4",
+      "memory_speed_mts": 2133,
+      "segment": "EMBEDDED"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 32,
+    "fields": {
+      "vendor": 1,
+      "model_name": "EPYC 7302",
+      "part_number": "100-000000043",
+      "socket": 14,
+      "cores": 16,
+      "threads": 32,
+      "base_frequency_mhz": 3000,
+      "max_frequency_mhz": 3300,
+      "l3_cache_mb": 128,
+      "memory_type": "DDR4",
+      "memory_speed_mts": 3200,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 33,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Pentium 4",
+      "part_number": "",
+      "socket": 16,
+      "cores": 1,
+      "threads": 2,
+      "base_frequency_mhz": 2800,
+      "max_frequency_mhz": null,
+      "l3_cache_mb": null,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 800,
+      "segment": "DESKTOP"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 34,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E5606",
+      "part_number": "SLC2N",
+      "socket": 9,
+      "cores": 4,
+      "threads": 4,
+      "base_frequency_mhz": 2133,
+      "max_frequency_mhz": null,
+      "l3_cache_mb": 8,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1066,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 35,
+    "fields": {
+      "vendor": 2,
+      "model_name": "Xeon E3-1225",
+      "part_number": "SR034",
+      "socket": 8,
+      "cores": 4,
+      "threads": 4,
+      "base_frequency_mhz": 3100,
+      "max_frequency_mhz": 3400,
+      "l3_cache_mb": 6,
+      "memory_type": "DDR3",
+      "memory_speed_mts": 1333,
+      "segment": "SERVER"
+    }
+  },
+  {
+    "model": "devices.processormodel",
+    "pk": 36,
+    "fields": {
+      "vendor": 1,
+      "model_name": "EPYC 9175F",
+      "part_number": "100-000001145",
+      "socket": 17,
+      "cores": 16,
+      "threads": 32,
+      "base_frequency_mhz": 4200,
+      "max_frequency_mhz": 5000,
+      "l3_cache_mb": 512,
+      "memory_type": "DDR5",
+      "memory_speed_mts": 6400,
+      "segment": "SERVER"
+    }
+  }
+]
