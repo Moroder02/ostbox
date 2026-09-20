@@ -30,6 +30,7 @@ def device_list(request, kind=None):
         'objects': paginator.page(page),
         'filter': filters,
         'title': kind_display,
+        'total': filters.qs.count(),
     }
     if request.htmx:
         return render(request, 'devices/device/device-list.html#filtering', context)
@@ -186,7 +187,7 @@ def disk_list(request):
     context = {
         'filter': filters,
         'disks': filters.qs,
-        # 'total': len(list(filters.qs)),
+        'total': len(list(filters.qs)),
     }
     if request.htmx:
         return render(request, 'devices/disk/disk-list.html#filtering', context)

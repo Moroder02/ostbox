@@ -28,6 +28,10 @@
     {% endif %}
 {% endblock %}
 
+{% block options %}
+	<span class="badge bg-dark fs-sm py-2 px-3 me-4" id="device-total">Количество: {{ total }}</span>
+{% endblock %}
+
 {% block table %}
     <table class="table">
         <thead>
@@ -102,6 +106,9 @@
             </td>
             </tr>
             {% endfor %}
+            {% if request.htmx %}
+                <span id="device-total" hx-swap-oob="innerHTML">Количество: {{ total }}</span>
+            {% endif %}
         {% endpartialdef filtering %}
         </tbody>
     </table>

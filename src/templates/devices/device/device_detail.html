@@ -84,246 +84,6 @@
         </div>
     </div>
 
-    <!-- Дисковая подсистема -->
-    {% if disk_stats.total_all %}
-        <div class="block block-rounded">
-            <div class="block-header block-header-default d-flex justify-content-between align-items-center">
-                <h3 class="block-title">Дисковая подсистема</h3>
-                <span class="badge bg-dark fs-sm py-2 px-3">
-      Общая емкость: <span class="fw-bold">{{ disk_stats.total_all|default:0 }} GB</span>
-    </span>
-            </div>
-
-            <div class="block-content">
-                <!-- Визуальные виджеты суммарного объема по типам -->
-                <div class="row items-push text-center">
-                    <div class="col-4 border-end">
-                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">NVMe Всего</div>
-                        <div class="fs-2 fw-bold text-dark">{{ disk_stats.total_nvme|default:0 }} GB</div>
-                    </div>
-                    <div class="col-4 border-end">
-                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">SSD Всего</div>
-                        <div class="fs-2 fw-bold text-primary">{{ disk_stats.total_ssd|default:0 }} GB</div>
-                    </div>
-                    <div class="col-4">
-                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">HDD Всего</div>
-                        <div class="fs-2 fw-bold text-success">{{ disk_stats.total_hdd|default:0 }} GB</div>
-                    </div>
-                </div>
-
-                <!-- Детализированный список установленных дисков -->
-                <div class="table-responsive">
-                    <table class="table table-hover table-vcenter fs-sm">
-                        <thead>
-                        <tr class="table-light">
-                            <th style="width: 15%;">Тип</th>
-                            <th>Модель диска</th>
-                            <th>Серийный номер</th>
-                            <th class="text-center" style="width: 15%;">Статус</th>
-                            <th class="text-end" style="width: 15%;">Объем</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        {% for disk in device.disks.all %}
-                            <tr>
-                                <td>
-                                    {% if disk.disk_model.media_type == 'NVME' %}
-                                        <span class="badge bg-flat-light text-flat fw-bold">NVMe</span>
-                                    {% elif disk.disk_model.media_type == 'SSD' %}
-                                        <span class="badge bg-amethyst-light text-amethyst fw-bold">SSD</span>
-                                    {% else %}
-                                        <span class="badge bg-smooth-light text-smooth fw-bold">HDD</span>
-                                    {% endif %}
-                                </td>
-                                <td class="fw-medium">
-                                    {{ disk.disk_model.vendor }} {{ disk.disk_model.model_name }}
-                                </td>
-                                <td><code class="text-muted">{{ disk.serial_number }}</code></td>
-                                <td class="text-center">
-                                    {% if disk.status == 'ACTIVE' %}
-                                        <span class="text-success"><i
-                                                class="fa fa-circle me-1 fs-xs"></i> В работе</span>
-                                    {% elif disk.status == 'SPARE' %}
-                                        <span class="text-info"><i class="fa fa-circle me-1 fs-xs"></i> ЗИП</span>
-                                    {% else %}
-                                        <span class="text-danger"><i class="fa fa-circle me-1 fs-xs"></i> Сбой</span>
-                                    {% endif %}
-                                </td>
-                                <td class="text-end fw-bold text-muted">
-                                    {{ disk.disk_model.capacity_gb }} GB
-                                </td>
-                            </tr>
-                        {% empty %}
-                            <tr>
-                                <td colspan="5" class="text-center text-muted py-4">
-                                    Физические диски не обнаружены или не привязаны к устройству.
-                                </td>
-                            </tr>
-                        {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    {% endif %}
-
-    <!-- Сетевые порты -->
-    {% if port_stats.total %}
-        <div class="block block-rounded">
-            <div class="block-header block-header-default d-flex justify-content-between align-items-center">
-                <h3 class="block-title">
-                    <i class="fa fa-network-wired me-1 text-primary"></i>
-                    Сетевые порты
-                </h3>
-                <span class="badge bg-dark fs-sm py-2 px-3">
-                Всего: <span class="fw-bold">{{ port_stats.total }}</span>
-            </span>
-            </div>
-
-            <div class="block-content">
-                {# Сводка по статусам #}
-                <div class="row items-push text-center">
-                    <div class="col border-end">
-                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">Активных</div>
-                        <div class="fs-2 fw-bold text-success">{{ port_stats.active }}</div>
-                    </div>
-                    <div class="col border-end">
-                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">Неактивных</div>
-                        <div class="fs-2 fw-bold text-muted">{{ port_stats.inactive }}</div>
-                    </div>
-                    <div class="col border-end">
-                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">Отключённых</div>
-                        <div class="fs-2 fw-bold text-warning">{{ port_stats.disabled }}</div>
-                    </div>
-                    <div class="col border-end">
-                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">Зарезервировано</div>
-                        <div class="fs-2 fw-bold text-info">{{ port_stats.reserved }}</div>
-                    </div>
-                    <div class="col">
-                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">Неисправных</div>
-                        <div class="fs-2 fw-bold text-danger">{{ port_stats.faulty }}</div>
-                    </div>
-                </div>
-
-                {# Таблица с группировкой по типам портов #}
-                <div class="table-responsive mt-3">
-                    <table class="table table-hover table-vcenter fs-sm">
-                        <thead>
-                        <tr class="table-light">
-                            <th style="width: 25%;">Тип порта</th>
-                            <th>Имя порта</th>
-                            <th class="text-center" style="width: 20%;">Статус</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        {% for group_key, group_data in port_groups %}
-                            {% for port in group_data.ports %}
-                                <tr>
-                                    {% if forloop.first %}
-                                        <td rowspan="{{ group_data.count }}" class="align-middle border-end">
-                                            {# Бейдж типа порта #}
-                                            {% with pt=group_data.group.physical_type %}
-                                                {% if pt == 'rj45_fe' %}
-                                                    <span class="badge bg-info-light text-info fw-bold">
-                                                    <i class="fa fa-ethernet me-1"></i>RJ-45 FE
-                                                </span>
-                                                {% elif pt == 'rj45_ge' %}
-                                                    <span class="badge bg-primary-light text-primary fw-bold">
-                                                    <i class="fa fa-ethernet me-1"></i>RJ-45 GE
-                                                </span>
-                                                {% elif pt == 'rj45_10g' %}
-                                                    <span class="badge bg-primary-light text-primary fw-bold">
-                                                    <i class="fa fa-ethernet me-1"></i>RJ-45 10G
-                                                </span>
-                                                {% elif pt == 'gg45' or pt == 'tera' %}
-                                                    <span class="badge bg-info-light text-info fw-bold">
-                                                    <i class="fa fa-ethernet me-1"></i>{{ group_data.group.get_physical_type_display }}
-                                                </span>
-                                                {% elif pt == 'sfp' %}
-                                                    <span class="badge bg-amethyst-light text-amethyst fw-bold">
-                                                    <i class="fa fa-circle-nodes me-1"></i>SFP 1G
-                                                </span>
-                                                {% elif pt == 'sfp_plus' %}
-                                                    <span class="badge bg-amethyst-light text-amethyst fw-bold">
-                                                    <i class="fa fa-circle-nodes me-1"></i>SFP+ 10G
-                                                </span>
-                                                {% elif pt == 'sfp28' %}
-                                                    <span class="badge bg-amethyst-light text-amethyst fw-bold">
-                                                    <i class="fa fa-circle-nodes me-1"></i>SFP28 25G
-                                                </span>
-                                                {% elif pt == 'qsfp_plus' %}
-                                                    <span class="badge bg-amethyst-light text-amethyst fw-bold">
-                                                    <i class="fa fa-circle-nodes me-1"></i>QSFP+ 40G
-                                                </span>
-                                                {% elif pt == 'qsfp28' %}
-                                                    <span class="badge bg-amethyst-light text-amethyst fw-bold">
-                                                    <i class="fa fa-circle-nodes me-1"></i>QSFP28 100G
-                                                </span>
-                                                {% elif pt == 'xfp' %}
-                                                    <span class="badge bg-amethyst-light text-amethyst fw-bold">
-                                                    <i class="fa fa-circle-nodes me-1"></i>XFP 10G
-                                                </span>
-                                                {% elif pt == 'console' %}
-                                                    <span class="badge bg-muted text-dark fw-bold">
-                                                    <i class="fa fa-terminal me-1"></i>Console
-                                                </span>
-                                                {% else %}
-                                                    <span class="badge bg-secondary-light text-secondary fw-bold">
-                                                    {{ group_data.group.get_physical_type_display }}
-                                                </span>
-                                                {% endif %}
-                                            {% endwith %}
-                                            <div class="fs-xs text-muted mt-1">
-                                                {{ group_data.count }} порт{{ group_data.count|pluralize:",а,ов" }}
-                                            </div>
-                                        </td>
-                                    {% endif %}
-                                    <td class="fw-medium font-monospace text-dark">
-                                        {{ port.name }}
-                                    </td>
-                                    <td class="text-center">
-                                        {% if port.status == 'active' %}
-                                            <span class="badge bg-success-light text-success px-2 py-1 fs-xs fw-bold text-uppercase">
-                                            <i class="fa fa-circle me-1 fs-2xs"></i>Активен
-                                        </span>
-                                        {% elif port.status == 'inactive' %}
-                                            <span class="badge bg-muted text-dark px-2 py-1 fs-xs fw-bold text-uppercase">
-                                            <i class="fa fa-circle me-1 fs-2xs"></i>Неактивен
-                                        </span>
-                                        {% elif port.status == 'disabled' %}
-                                            <span class="badge bg-warning-light text-warning px-2 py-1 fs-xs fw-bold text-uppercase">
-                                            <i class="fa fa-ban me-1 fs-2xs"></i>Отключён
-                                        </span>
-                                        {% elif port.status == 'reserved' %}
-                                            <span class="badge bg-info-light text-info px-2 py-1 fs-xs fw-bold text-uppercase">
-                                            <i class="fa fa-bookmark me-1 fs-2xs"></i>Зарезервирован
-                                        </span>
-                                        {% elif port.status == 'faulty' %}
-                                            <span class="badge bg-danger-light text-danger px-2 py-1 fs-xs fw-bold text-uppercase">
-                                            <i class="fa fa-exclamation-triangle me-1 fs-2xs"></i>Неисправен
-                                        </span>
-                                        {% else %}
-                                            <span class="badge bg-secondary-light text-secondary px-2 py-1 fs-xs fw-bold text-uppercase">
-                                            {{ port.get_status_display }}
-                                        </span>
-                                        {% endif %}
-                                    </td>
-                                </tr>
-                            {% endfor %}
-                        {% empty %}
-                            <tr>
-                                <td colspan="3" class="text-center text-muted py-4">
-                                    Физические сетевые порты не обнаружены или не привязаны к устройству.
-                                </td>
-                            </tr>
-                        {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    {% endif %}
-
     <!-- Процессоры -->
     {% if device.processors.all %}
         <div class="block block-rounded">
@@ -698,6 +458,246 @@
                             <tr>
                                 <td colspan="7" class="text-center text-muted py-4">
                                     Модули памяти не обнаружены или не привязаны к устройству.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Дисковая подсистема -->
+    {% if disk_stats.total_all %}
+        <div class="block block-rounded">
+            <div class="block-header block-header-default d-flex justify-content-between align-items-center">
+                <h3 class="block-title">Дисковая подсистема</h3>
+                <span class="badge bg-dark fs-sm py-2 px-3">
+      Общая емкость: <span class="fw-bold">{{ disk_stats.total_all|default:0 }} GB</span>
+    </span>
+            </div>
+
+            <div class="block-content">
+                <!-- Визуальные виджеты суммарного объема по типам -->
+                <div class="row items-push text-center">
+                    <div class="col-4 border-end">
+                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">NVMe Всего</div>
+                        <div class="fs-2 fw-bold text-dark">{{ disk_stats.total_nvme|default:0 }} GB</div>
+                    </div>
+                    <div class="col-4 border-end">
+                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">SSD Всего</div>
+                        <div class="fs-2 fw-bold text-primary">{{ disk_stats.total_ssd|default:0 }} GB</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">HDD Всего</div>
+                        <div class="fs-2 fw-bold text-success">{{ disk_stats.total_hdd|default:0 }} GB</div>
+                    </div>
+                </div>
+
+                <!-- Детализированный список установленных дисков -->
+                <div class="table-responsive">
+                    <table class="table table-hover table-vcenter fs-sm">
+                        <thead>
+                        <tr class="table-light">
+                            <th style="width: 15%;">Тип</th>
+                            <th>Модель диска</th>
+                            <th>Серийный номер</th>
+                            <th class="text-center" style="width: 15%;">Статус</th>
+                            <th class="text-end" style="width: 15%;">Объем</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for disk in device.disks.all %}
+                            <tr>
+                                <td>
+                                    {% if disk.disk_model.media_type == 'NVME' %}
+                                        <span class="badge bg-flat-light text-flat fw-bold">NVMe</span>
+                                    {% elif disk.disk_model.media_type == 'SSD' %}
+                                        <span class="badge bg-amethyst-light text-amethyst fw-bold">SSD</span>
+                                    {% else %}
+                                        <span class="badge bg-smooth-light text-smooth fw-bold">HDD</span>
+                                    {% endif %}
+                                </td>
+                                <td class="fw-medium">
+                                    {{ disk.disk_model.vendor }} {{ disk.disk_model.model_name }}
+                                </td>
+                                <td><code class="text-muted">{{ disk.serial_number }}</code></td>
+                                <td class="text-center">
+                                    {% if disk.status == 'ACTIVE' %}
+                                        <span class="text-success"><i
+                                                class="fa fa-circle me-1 fs-xs"></i> В работе</span>
+                                    {% elif disk.status == 'SPARE' %}
+                                        <span class="text-info"><i class="fa fa-circle me-1 fs-xs"></i> ЗИП</span>
+                                    {% else %}
+                                        <span class="text-danger"><i class="fa fa-circle me-1 fs-xs"></i> Сбой</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end fw-bold text-muted">
+                                    {{ disk.disk_model.capacity_gb }} GB
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    Физические диски не обнаружены или не привязаны к устройству.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Сетевые порты -->
+    {% if port_stats.total %}
+        <div class="block block-rounded">
+            <div class="block-header block-header-default d-flex justify-content-between align-items-center">
+                <h3 class="block-title">
+                    <i class="fa fa-network-wired me-1 text-primary"></i>
+                    Сетевые порты
+                </h3>
+                <span class="badge bg-dark fs-sm py-2 px-3">
+                Всего: <span class="fw-bold">{{ port_stats.total }}</span>
+            </span>
+            </div>
+
+            <div class="block-content">
+                {# Сводка по статусам #}
+                <div class="row items-push text-center">
+                    <div class="col border-end">
+                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">Активных</div>
+                        <div class="fs-2 fw-bold text-success">{{ port_stats.active }}</div>
+                    </div>
+                    <div class="col border-end">
+                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">Неактивных</div>
+                        <div class="fs-2 fw-bold text-muted">{{ port_stats.inactive }}</div>
+                    </div>
+                    <div class="col border-end">
+                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">Отключённых</div>
+                        <div class="fs-2 fw-bold text-warning">{{ port_stats.disabled }}</div>
+                    </div>
+                    <div class="col border-end">
+                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">Зарезервировано</div>
+                        <div class="fs-2 fw-bold text-info">{{ port_stats.reserved }}</div>
+                    </div>
+                    <div class="col">
+                        <div class="fs-sm fw-semibold text-muted text-uppercase mb-1">Неисправных</div>
+                        <div class="fs-2 fw-bold text-danger">{{ port_stats.faulty }}</div>
+                    </div>
+                </div>
+
+                {# Таблица с группировкой по типам портов #}
+                <div class="table-responsive mt-3">
+                    <table class="table table-hover table-vcenter fs-sm">
+                        <thead>
+                        <tr class="table-light">
+                            <th style="width: 25%;">Тип порта</th>
+                            <th>Имя порта</th>
+                            <th class="text-center" style="width: 20%;">Статус</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for group_key, group_data in port_groups %}
+                            {% for port in group_data.ports %}
+                                <tr>
+                                    {% if forloop.first %}
+                                        <td rowspan="{{ group_data.count }}" class="align-middle border-end">
+                                            {# Бейдж типа порта #}
+                                            {% with pt=group_data.group.physical_type %}
+                                                {% if pt == 'rj45_fe' %}
+                                                    <span class="badge bg-info-light text-info fw-bold">
+                                                    <i class="fa fa-ethernet me-1"></i>RJ-45 FE
+                                                </span>
+                                                {% elif pt == 'rj45_ge' %}
+                                                    <span class="badge bg-primary-light text-primary fw-bold">
+                                                    <i class="fa fa-ethernet me-1"></i>RJ-45 GE
+                                                </span>
+                                                {% elif pt == 'rj45_10g' %}
+                                                    <span class="badge bg-primary-light text-primary fw-bold">
+                                                    <i class="fa fa-ethernet me-1"></i>RJ-45 10G
+                                                </span>
+                                                {% elif pt == 'gg45' or pt == 'tera' %}
+                                                    <span class="badge bg-info-light text-info fw-bold">
+                                                    <i class="fa fa-ethernet me-1"></i>{{ group_data.group.get_physical_type_display }}
+                                                </span>
+                                                {% elif pt == 'sfp' %}
+                                                    <span class="badge bg-amethyst-light text-amethyst fw-bold">
+                                                    <i class="fa fa-circle-nodes me-1"></i>SFP 1G
+                                                </span>
+                                                {% elif pt == 'sfp_plus' %}
+                                                    <span class="badge bg-amethyst-light text-amethyst fw-bold">
+                                                    <i class="fa fa-circle-nodes me-1"></i>SFP+ 10G
+                                                </span>
+                                                {% elif pt == 'sfp28' %}
+                                                    <span class="badge bg-amethyst-light text-amethyst fw-bold">
+                                                    <i class="fa fa-circle-nodes me-1"></i>SFP28 25G
+                                                </span>
+                                                {% elif pt == 'qsfp_plus' %}
+                                                    <span class="badge bg-amethyst-light text-amethyst fw-bold">
+                                                    <i class="fa fa-circle-nodes me-1"></i>QSFP+ 40G
+                                                </span>
+                                                {% elif pt == 'qsfp28' %}
+                                                    <span class="badge bg-amethyst-light text-amethyst fw-bold">
+                                                    <i class="fa fa-circle-nodes me-1"></i>QSFP28 100G
+                                                </span>
+                                                {% elif pt == 'xfp' %}
+                                                    <span class="badge bg-amethyst-light text-amethyst fw-bold">
+                                                    <i class="fa fa-circle-nodes me-1"></i>XFP 10G
+                                                </span>
+                                                {% elif pt == 'console' %}
+                                                    <span class="badge bg-muted text-dark fw-bold">
+                                                    <i class="fa fa-terminal me-1"></i>Console
+                                                </span>
+                                                {% else %}
+                                                    <span class="badge bg-secondary-light text-secondary fw-bold">
+                                                    {{ group_data.group.get_physical_type_display }}
+                                                </span>
+                                                {% endif %}
+                                            {% endwith %}
+                                            <div class="fs-xs text-muted mt-1">
+                                                {{ group_data.count }} порт{{ group_data.count|pluralize:",а,ов" }}
+                                            </div>
+                                        </td>
+                                    {% endif %}
+                                    <td class="fw-medium font-monospace text-dark">
+                                        {{ port.name }}
+                                    </td>
+                                    <td class="text-center">
+                                        {% if port.status == 'active' %}
+                                            <span class="badge bg-success-light text-success px-2 py-1 fs-xs fw-bold text-uppercase">
+                                            <i class="fa fa-circle me-1 fs-2xs"></i>Активен
+                                        </span>
+                                        {% elif port.status == 'inactive' %}
+                                            <span class="badge bg-muted text-dark px-2 py-1 fs-xs fw-bold text-uppercase">
+                                            <i class="fa fa-circle me-1 fs-2xs"></i>Неактивен
+                                        </span>
+                                        {% elif port.status == 'disabled' %}
+                                            <span class="badge bg-warning-light text-warning px-2 py-1 fs-xs fw-bold text-uppercase">
+                                            <i class="fa fa-ban me-1 fs-2xs"></i>Отключён
+                                        </span>
+                                        {% elif port.status == 'reserved' %}
+                                            <span class="badge bg-info-light text-info px-2 py-1 fs-xs fw-bold text-uppercase">
+                                            <i class="fa fa-bookmark me-1 fs-2xs"></i>Зарезервирован
+                                        </span>
+                                        {% elif port.status == 'faulty' %}
+                                            <span class="badge bg-danger-light text-danger px-2 py-1 fs-xs fw-bold text-uppercase">
+                                            <i class="fa fa-exclamation-triangle me-1 fs-2xs"></i>Неисправен
+                                        </span>
+                                        {% else %}
+                                            <span class="badge bg-secondary-light text-secondary px-2 py-1 fs-xs fw-bold text-uppercase">
+                                            {{ port.get_status_display }}
+                                        </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        {% empty %}
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-4">
+                                    Физические сетевые порты не обнаружены или не привязаны к устройству.
                                 </td>
                             </tr>
                         {% endfor %}

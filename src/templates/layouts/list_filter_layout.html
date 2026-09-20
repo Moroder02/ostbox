@@ -3,11 +3,11 @@
 {% block content %}
     <div class="row">
         <div class="col-lg-3 order-lg-2">
-        <div class="sticky-lg-top" style="top: 5rem; z-index: 10;">
-            {% block side %}
+            <div class="sticky-lg-top" style="top: 5rem; z-index: 10;">
+                {% block side %}
 
-            {% endblock side %}
-        </div>
+                {% endblock side %}
+            </div>
         </div>
         <div class="col-lg-9 order-lg-1">
             <div class="block block-rounded">
@@ -17,6 +17,11 @@
                         <small>{% block small_title %}{% endblock small_title %}</small>
                     </h3>
                     <div class="block-options">
+                        <div class="block-options-item">
+                            {% block options %}
+
+                            {% endblock %}
+                        </div>
                         <button
                                 type="button"
                                 class="btn-block-option"
