@@ -43,6 +43,7 @@
         <tr>
             <th>№</th>
             <th>Модель</th>
+            <th class="text-center">Устройств</th>
             <th>Ядра/Потоки</th>
             <th>Базовая частота (МГц)</th>
             <th>Макс. частота (МГц)</th>
@@ -73,6 +74,16 @@
                    hx-swap="innerHTML">
                     {{ cpu }}
                 </a>
+            </td>
+            <td class="text-center">
+                {% if cpu.devices_count %}
+                    <span class="badge bg-primary-light text-primary fw-bold"
+                          title="Устройств, в которых установлены процессоры этой модели">
+                        {{ cpu.devices_count }}
+                    </span>
+                {% else %}
+                    <span class="text-muted">—</span>
+                {% endif %}
             </td>
             <td>{{ cpu.cores }}/{{ cpu.threads }}</td>
             <td>{{ cpu.base_frequency_mhz }}</td>

@@ -134,7 +134,14 @@
                             <tr>
                                 <td class="fw-medium">
                                     <i class="fa fa-microchip text-primary me-1"></i>
-                                    {{ cpu.vendor }} {{ cpu.model_name }}
+                                    <a href="{% url 'devices:cpu-model-detail' cpu.processor_model_id %}"
+                                       class="fw-medium"
+                                       hx-get="{% url 'devices:cpu-model-detail' cpu.processor_model_id %}"
+                                       hx-target="#cpu-modal-placeholder"
+                                       hx-swap="innerHTML"
+                                       title="Детальная информация о модели процессора">
+                                        {{ cpu.vendor }} {{ cpu.model_name }}
+                                    </a>
                                 </td>
                                 <td>
                                     <span class="badge bg-secondary-light text-dark fw-bold">
@@ -707,5 +714,6 @@
             </div>
         </div>
     {% endif %}
-
+<!-- Плейсхолдер для модального окна модели процессора (загружается через HTMX) -->
+<div id="cpu-modal-placeholder"></div>
 {% endblock %}

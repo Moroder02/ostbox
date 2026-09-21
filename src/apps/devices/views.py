@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator
 from django.conf import settings
 from collections import Counter
-from django.db.models import Prefetch
+from django.db.models import Prefetch, Count
 
 from .filters import DeviceFilter, DiskModelFilter, DiskFilter, ProcessorModelFilter
 from .models import Device, DiskModel, Disk, Processor, RAM, PhysicalNetworkPort, ProcessorModel
@@ -213,6 +213,8 @@ def cpu_model_list(request):
     queryset = ProcessorModel.objects.select_related(
         'vendor',
         'socket',
+    ).annotate(
+        devices_count=Count('physical_processors__device', distinct=True)
     ).order_by('vendor', 'model_name')
 
     filters = ProcessorModelFilter(request.GET, queryset=queryset)
