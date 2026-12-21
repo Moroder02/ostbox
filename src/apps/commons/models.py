@@ -1,4 +1,6 @@
+from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -137,3 +139,102 @@ class Protocol(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class ComponentStatus(models.TextChoices):
+    ACTIVE = "ACTIVE", _("В эксплуатации")
+    SPARE = "SPARE", _("В резерве (ЗИП)")
+    FAULTY = "FAULTY", _("Неисправен")
+    RETIRED = "RETIRED", _("Списан")
+    
+
+class AbstractComponent(models.Model):
+    """
+    Базовая абстрактная модель для физических комплектующих
+    (процессоры, модули памяти, диски и т.д.).
+    """
+
+    serial_number = models.CharField(
+        max_length=100,
+        blank=True,
+        verbose_name=_("Серийный номер"),
+    )
+    inventory_number = models.CharField(
+        max_length=64,
+        null=True,
+        blank=True,
+        verbose_name=_("Инвентарный номер"),
+        help_text=_("Внутренний номер учета организации"),
+    )
+    status = models.CharField(
+        max_length=16,
+        choices=ComponentStatus,
+        default=ComponentStatus.SPARE,
+        verbose_name=_("Статус"),
+    )
+    device = models.ForeignKey(
+        "devices.Device",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        # %(class)s автоматически создаст related_name: 'processors', 'rams', 'disks'
+        related_name="%(class)ss",
+        verbose_name=_("Устройство"),
+    )
+
+    class Meta:
+        abstract = True
+        indexes = [
+            models.Index(
+                fields=["status"],
+                name="%(app_label)s_%(class)s_status_idx",
+            ),
+            models.Index(
+                fields=["serial_number"],
+                name="%(app_label)s_%(class)s_sn_idx",
+            ),
+        ]
+        constraints = [
+            # Серийный номер уникален, если он указан (не пустая строка)
+            models.UniqueConstraint(
+                fields=["serial_number"],
+                condition=~Q(serial_number=""),
+                name="%(app_label)s_%(class)s_sn_unique",
+            ),
+            # Инвентарный номер уникален, если задан (не NULL и не пустая строка)
+            models.UniqueConstraint(
+                fields=["inventory_number"],
+                condition=~Q(inventory_number__isnull=True) & ~Q(inventory_number=""),
+                name="%(app_label)s_%(class)s_inv_unique",
+            ),
+        ]
+
+    def clean(self):
+        super().clean()
+
+        # Единая нормализация перед валидацией
+        if self.serial_number:
+            self.serial_number = self.serial_number.upper().strip()
+
+        if self.inventory_number:
+            self.inventory_number = self.inventory_number.upper().strip()
+        elif self.inventory_number == "":
+            # Превращаем пустую строку в None, чтобы не конфликтовать с unique
+            self.inventory_number = None
+
+        # Общее бизнес-правило для всех комплектующих
+        if self.status == ComponentStatus.RETIRED and self.device_id is not None:
+            raise ValidationError({
+                "device": _("Списанное комплектующее не может быть привязано к устройству.")
+            })
+
+    def save(self, *args, **kwargs):
+        # Гарантируем нормализацию даже при программном сохранении без вызова формы
+        if self.serial_number:
+            self.serial_number = self.serial_number.upper().strip()
+        if self.inventory_number:
+            self.inventory_number = self.inventory_number.upper().strip()
+        elif self.inventory_number == "":
+            self.inventory_number = None
+
+        super().save(*args, **kwargs)

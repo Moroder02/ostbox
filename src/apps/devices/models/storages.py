@@ -1,7 +1,8 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 from django.core.exceptions import ValidationError
 
-from apps.commons.models import Vendor
+from apps.commons.models import Vendor, AbstractComponent, ComponentStatus
 from .models import Device
 
 
@@ -150,16 +151,10 @@ class DiskModel(models.Model):
         return f"{self.vendor} {self.model_name} ({self.capacity_gb} GB)"
 
 
-class Disk(models.Model):
+class Disk(AbstractComponent):
     """
     Физический экземпляр диска в инфраструктуре.
     """
-
-    class DiskStatus(models.TextChoices):
-        ACTIVE = 'ACTIVE', 'В эксплуатации'
-        SPARE = 'SPARE', 'В резерве (ЗИП)'
-        FAULTY = 'FAULTY', 'Неисправен'
-        RETIRED = 'RETIRED', 'Списан'
 
     disk_model = models.ForeignKey(
         DiskModel,
@@ -168,77 +163,21 @@ class Disk(models.Model):
         verbose_name="Модель диска",
     )
 
-    serial_number = models.CharField(
-        max_length=100,
-        unique=True,
-        verbose_name="Серийный номер",
-    )
-
-    inventory_number = models.CharField(
-        max_length=64,
-        null=True,
-        blank=True,
-        verbose_name="Инвентарный номер",
-        help_text="Внутренний номер учета организации",
-    )
-
-    status = models.CharField(
-        max_length=16,
-        choices=DiskStatus,
-        default=DiskStatus.SPARE,
-        verbose_name="Статус",
-    )
-
-    server = models.ForeignKey(
-        Device,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name='disks',
-        verbose_name="Устройство",
-    )
-
     class Meta:
-        verbose_name = "Физический диск"
-        verbose_name_plural = "Физические диски"
+        verbose_name = _("Физический диск")
+        verbose_name_plural = _("Физические диски")
         ordering = ['disk_model__vendor', 'disk_model__model_name', 'serial_number']
         indexes = [
             models.Index(fields=['status', 'disk_model']),
             models.Index(fields=['serial_number']),
         ]
-        constraints = [
-            # Инвентарный номер должен быть уникальным, но может быть пустым
-            models.UniqueConstraint(
-                fields=['inventory_number'],
-                condition=~models.Q(inventory_number__isnull=True),
-                name='uniq_inventory_number',
+        indexes = [
+            *AbstractComponent.Meta.indexes,
+            models.Index(
+                fields=["status", "disk_model"],
+                name="disk_status_model_idx",
             ),
         ]
-
-    def clean(self):
-        super().clean()
-
-        if self.serial_number:
-            self.serial_number = self.serial_number.upper().strip()
-
-        if self.inventory_number:
-            self.inventory_number = self.inventory_number.upper().strip()
-
-        # Пример бизнес-правила. Можно убрать, если процесс позволяет.
-        if self.status == self.DiskStatus.RETIRED and self.server:
-            raise ValidationError({
-                'server': "Списанный диск не может быть привязан к серверу."
-            })
-
-    def save(self, *args, **kwargs):
-        if self.serial_number:
-            self.serial_number = self.serial_number.upper().strip()
-        if self.inventory_number:
-            self.inventory_number = self.inventory_number.upper().strip()
-
-        # full_clean() не вызывается при bulk_create()/update(). Учитывайте это.
-        self.full_clean()
-        super().save(*args, **kwargs)
 
     @property
     def vendor(self):

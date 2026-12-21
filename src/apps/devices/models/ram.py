@@ -1,7 +1,8 @@
-from django.db import models
 from django.core.exceptions import ValidationError
+from django.db import models
+from django.utils.translation import gettext_lazy as _
 
-from apps.commons.models import MemoryType, Vendor
+from apps.commons.models import MemoryType, Vendor, AbstractComponent
 from apps.devices.models import Device
 
 
@@ -150,12 +151,6 @@ class RAMModel(models.Model):
 
 class RAM(models.Model):
 
-    class RAMStatus(models.TextChoices):
-        ACTIVE = 'ACTIVE', 'В эксплуатации'
-        SPARE = 'SPARE', 'В резерве (ЗИП)'
-        FAULTY = 'FAULTY', 'Неисправна'
-        RETIRED = 'RETIRED', 'Списана'
-
     ram_model = models.ForeignKey(
         RAMModel,
         on_delete=models.PROTECT,
@@ -163,87 +158,18 @@ class RAM(models.Model):
         verbose_name="Модель памяти",
     )
 
-    serial_number = models.CharField(
-        max_length=100,
-        unique=True,
-        verbose_name="Серийный номер",
-        help_text="SPD серийный номер",
-    )
-
-    inventory_number = models.CharField(
-        max_length=64,
-        null=True,
-        blank=True,
-        verbose_name="Инвентарный номер",
-    )
-
-    status = models.CharField(
-        max_length=16,
-        choices=RAMStatus,
-        default=RAMStatus.SPARE,
-        verbose_name="Статус",
-    )
-
-    device = models.ForeignKey(
-        Device,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name='ram_modules',
-        verbose_name="Устройство",
-    )
-
-    class Meta:
-        verbose_name = "Физическая память"
-        verbose_name_plural = "Физическая память"
-        ordering = ['ram_model__vendor', 'ram_model__model_name', 'serial_number']
+    class Meta(AbstractComponent.Meta):
+        verbose_name = _("Физическая память")
+        verbose_name_plural = _("Физическая память")
+        ordering = ["ram_model__vendor", "ram_model__model_name", "serial_number"]
         indexes = [
-            models.Index(fields=['status', 'ram_model']),
-            models.Index(fields=['serial_number']),
-        ]
-        constraints = [
-            # Инвентарный номер уникален, если задан
-            models.UniqueConstraint(
-                fields=['inventory_number'],
-                condition=~models.Q(inventory_number__isnull=True),
-                name='uniq_ram_inventory_number',
+            *AbstractComponent.Meta.indexes,
+            models.Index(
+                fields=["status", "ram_model"],
+                name="ram_status_model_idx",
             ),
-            # # Уникальность позиции слота в рамках одного сервера
-            # models.UniqueConstraint(
-            #     fields=['device', 'slot_position'],
-            #     condition=(
-            #             ~models.Q(device__isnull=True)
-            #             & ~models.Q(slot_position='')
-            #     ),
-            #     name='uniq_ram_slot_per_device',
-            # ),
         ]
 
-    def clean(self):
-        super().clean()
-
-        if self.serial_number:
-            self.serial_number = self.serial_number.upper().strip()
-
-        if self.inventory_number:
-            self.inventory_number = self.inventory_number.upper().strip()
-
-        # Бизнес-правило: списанная память не может быть в сервере
-        if self.status == self.RAMStatus.RETIRED and self.device:
-            raise ValidationError({
-                'device': "Списанная память не может быть привязана к устройству."
-            })
-
-    def save(self, *args, **kwargs):
-        if self.serial_number:
-            self.serial_number = self.serial_number.upper().strip()
-        if self.inventory_number:
-            self.inventory_number = self.inventory_number.upper().strip()
-
-        self.full_clean()
-        super().save(*args, **kwargs)
-
-    # Прокси-свойства для удобства
     @property
     def vendor(self):
         return self.ram_model.vendor
@@ -260,7 +186,6 @@ class RAM(models.Model):
     def memory_type(self):
         return self.ram_model.memory_type
 
-    # ДОБАВИТЬ эти свойства:
     @property
     def memory_speed_mts(self):
         return self.ram_model.memory_speed_mts
@@ -273,10 +198,6 @@ class RAM(models.Model):
     def form_factor(self):
         return self.ram_model.form_factor
 
-
     def __str__(self):
-        return (
-            f"{self.ram_model.vendor} {self.ram_model.model_name} "
-            f"({self.ram_model.capacity_gb}GB {self.ram_model.memory_type}-"
-            f"{self.ram_model.memory_speed_mts}) - SN: {self.serial_number}"
-        )
+        sn = self.serial_number or _("б/н")
+        return f"{self.ram_model} - SN: {sn}"

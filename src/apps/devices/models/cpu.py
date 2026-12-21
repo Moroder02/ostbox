@@ -2,7 +2,7 @@ from django.db import models
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
-from apps.commons.models import Vendor, MemoryType
+from apps.commons.models import Vendor, MemoryType, AbstractComponent
 from apps.devices.models import Device
 
 
@@ -118,13 +118,8 @@ class ProcessorModel(models.Model):
         return " ".join(parts)
 
 
-class Processor(models.Model):
+class Processor(AbstractComponent):
 
-    class ProcessorStatus(models.TextChoices):
-        ACTIVE = 'ACTIVE', 'В эксплуатации'
-        SPARE = 'SPARE', 'В резерве (ЗИП)'
-        FAULTY = 'FAULTY', 'Неисправен'
-        RETIRED = 'RETIRED', 'Списан'
 
     processor_model = models.ForeignKey(
         ProcessorModel,
@@ -132,32 +127,7 @@ class Processor(models.Model):
         related_name='physical_processors',
         verbose_name="Модель процессора",
     )
-    serial_number = models.CharField(
-        max_length=100,
-        blank=True,
-        verbose_name="Серийный номер",
-        help_text="FPO / S/N на крышке процессора",
-    )
-    inventory_number = models.CharField(
-        max_length=64,
-        null=True,
-        blank=True,
-        verbose_name="Инвентарный номер",
-    )
-    status = models.CharField(
-        max_length=16,
-        choices=ProcessorStatus,
-        default=ProcessorStatus.SPARE,
-        verbose_name="Статус",
-    )
-    device = models.ForeignKey(
-        Device,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name='processors',
-        verbose_name="Устройство",
-    )
+
     stepping = models.CharField(
         max_length=20,
         blank=True,
@@ -165,42 +135,17 @@ class Processor(models.Model):
         help_text="Ревизия кристалла (например: M1, B1)",
     )
 
-    class Meta:
-        verbose_name = "Физический процессор"
-        verbose_name_plural = "Физические процессоры"
-        ordering = ['processor_model__vendor', 'processor_model__model_name', 'serial_number']
+    class Meta(AbstractComponent.Meta):
+        verbose_name = _("Физический процессор")
+        verbose_name_plural = _("Физические процессоры")
+        ordering = ["processor_model__vendor", "processor_model__model_name", "serial_number"]
         indexes = [
-            models.Index(fields=['status', 'processor_model']),
-            models.Index(fields=['serial_number']),
-        ]
-        constraints = [
-            # Инвентарный номер уникален, если задан
-            models.UniqueConstraint(
-                fields=['inventory_number'],
-                condition=~models.Q(inventory_number__isnull=True),
-                name='uniq_proc_inventory_number',
+            *AbstractComponent.Meta.indexes,
+            models.Index(
+                fields=["status", "processor_model"],
+                name="proc_status_model_idx",
             ),
         ]
-
-    def clean(self):
-        super().clean()
-        if self.serial_number:
-            self.serial_number = self.serial_number.upper().strip()
-        if self.inventory_number:
-            self.inventory_number = self.inventory_number.upper().strip()
-        if self.status == self.ProcessorStatus.RETIRED and self.device:
-            raise ValidationError({
-                'device': "Списанный процессор не может быть привязан к устройству."
-            })
-
-    def save(self, *args, **kwargs):
-        if self.serial_number:
-            self.serial_number = self.serial_number.upper().strip()
-        if self.inventory_number:
-            self.inventory_number = self.inventory_number.upper().strip()
-
-        self.full_clean()
-        super().save(*args, **kwargs)
 
     @property
     def vendor(self):
@@ -219,7 +164,5 @@ class Processor(models.Model):
         return self.processor_model.threads
 
     def __str__(self):
-        return (
-            f"{self.processor_model.vendor} {self.processor_model.model_name} "
-            f"({self.processor_model.cores}C/{self.processor_model.threads}T) - {self.serial_number}"
-        )
+        sn = self.serial_number or _("б/н")
+        return f"{self.processor_model} - SN: {sn}"
