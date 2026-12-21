@@ -158,10 +158,10 @@ class Socket(models.Model):
     """Справочник сокетов процессоров"""
 
     class SocketType(models.TextChoices):
-        PGA = 'PGA', 'PGA (Pin Grid Array)'
-        LGA = 'LGA', 'LGA (Land Grid Array)'
-        BGA = 'BGA', 'BGA (Ball Grid Array)'
-        OTHER = 'OTHER', 'Другой'
+        PGA = "PGA", _("PGA (Pin Grid Array)")
+        LGA = "LGA", _("LGA (Land Grid Array)")
+        BGA = "BGA", _("BGA (Ball Grid Array)")
+        OTHER = "OTHER", _("Другой")
 
     name = models.CharField(
         max_length=30,
