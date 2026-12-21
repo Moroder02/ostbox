@@ -53,34 +53,19 @@ class MemoryType(models.TextChoices):
     
     
 class Country(models.Model):
-    """Справочник стран производства/регистрации."""
     name = models.CharField(
         max_length=100,
         verbose_name=_("Название"),
-    )
-    code = models.CharField(
-        max_length=2,
-        verbose_name=_("Код ISO (2 символа)"),
-        help_text=_("Например: RU, US, CN"),
+        unique=True
     )
 
     class Meta:
         ordering = ["name"]
         verbose_name = _("Страна")
         verbose_name_plural = _("Страны")
-        constraints = [
-            models.UniqueConstraint(
-                fields=["name"],
-                name="country_name_unique",
-            ),
-            models.UniqueConstraint(
-                fields=["code"],
-                name="country_code_unique",
-            ),
-        ]
 
     def __str__(self):
-        return f"{self.name} ({self.code})"
+        return self.name
 
 
 class Vendor(models.Model):
