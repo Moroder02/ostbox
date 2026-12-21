@@ -179,18 +179,15 @@ class Socket(models.Model):
         max_length=10,
         choices=SocketType,
         blank=True,
-        verbose_name="Тип сокета",
+        verbose_name=_("Тип сокета"),
     )
-    vendor = models.CharField(
-        max_length=20,
-        choices=[
-            ('INTEL', 'Intel'),
-            ('AMD', 'AMD'),
-            ('ARM', 'ARM'),
-            ('OTHER', 'Другой'),
-        ],
+    vendor = models.ForeignKey(
+        Vendor,
+        on_delete=models.PROTECT,
+        related_name="sockets",
         blank=True,
-        verbose_name="Производитель",
+        null=True,
+        verbose_name=_("Производитель"),
     )
     release_year = models.PositiveIntegerField(
         null=True,
