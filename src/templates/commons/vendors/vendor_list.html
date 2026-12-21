@@ -64,12 +64,6 @@
             {{ filter.form.search }}
         </div>
         <div class="mb-3">
-            <label for="{{ filter.form.production_type.id_for_label }}" class="form-label small mb-2">
-                Производство
-            </label>
-            {{ filter.form.production_type }}
-        </div>
-        <div class="mb-3">
             <span class="form-label small mb-2 d-block">Страна</span>
             {% for choice_value, choice_label in filter.form.country.field.choices %}
                 <div class="form-check">

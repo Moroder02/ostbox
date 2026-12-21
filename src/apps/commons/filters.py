@@ -33,14 +33,7 @@ class VendorFilter(django_filters.FilterSet):
         if not value:
             return queryset
 
-        val_lower = value.lower()
-
-        matched_countries = [
-            code for code, label in Country
-            if val_lower in str(label).lower()
-        ]
-
         return queryset.filter(
-            Q(name__icontains=value) | Q(country__name__icontains=value).distinct()
-        )
+            Q(name__icontains=value) | Q(country__name__icontains=value)
+        ).distinct()
 
