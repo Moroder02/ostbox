@@ -8,7 +8,7 @@
             <td>{{ forloop.counter }}</td>
             <td><a href="{% url 'commons:vendor-detail' vendor.pk %}">{{ vendor.name }}</a></td>
             {#        <td>{{ vendor.get_production_display }}</td>#}
-            <td>{{ vendor.get_country_display }}</td>
+            <td>{{ vendor.country }}</td>
             <td class="text-center">
                 <div class="btn-group">
                     <a href="{% url 'commons:vendor-update' vendor.pk %}"

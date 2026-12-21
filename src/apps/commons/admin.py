@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from apps.commons.models import OperatingSystem, Protocol, Vendor
+from apps.commons.models import OperatingSystem, Protocol, Vendor, Country
 
 
 # Register your models here.
@@ -16,4 +16,9 @@ class ProtocolAdmin(admin.ModelAdmin):
 
 @admin.register(Vendor)
 class VendorAdmin(admin.ModelAdmin):
+    pass
+
+
+@admin.register(Country)
+class CountryAdmin(admin.ModelAdmin):
     pass

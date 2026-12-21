@@ -16,8 +16,8 @@ class VendorFilter(django_filters.FilterSet):
         })
     )
 
-    country = django_filters.MultipleChoiceFilter(
-        choices=Country,
+    country = django_filters.ModelMultipleChoiceFilter(
+        queryset=Country.objects.all().order_by('name'),
         field_name='country',
         label='Страна',
         widget=forms.CheckboxSelectMultiple(attrs={
@@ -41,6 +41,6 @@ class VendorFilter(django_filters.FilterSet):
         ]
 
         return queryset.filter(
-            Q(name__icontains=value) | Q(country__in=matched_countries)
+            Q(name__icontains=value) | Q(country__name__icontains=value).distinct()
         )
 
