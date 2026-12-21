@@ -15,13 +15,6 @@ class DeviceKind(models.TextChoices):
     CRYPTO_GATE = "crypto_gate", _("Крипто-шлюзы")
 
 
-class SocketType(models.TextChoices):
-    AM4 = "am4", _("AM4")
-    AM5 = "am5", _("AM5")
-    AMD = "amd", _("AMD")
-    INTEL = "intel", _("Intel")
-
-
 class PortPhysicalType(models.TextChoices):
     # Медные порты
     RJ45_FE = "rj45_fe", _("RJ-45 (Fast Ethernet 10/100 Mbps)")
