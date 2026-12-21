@@ -43,31 +43,6 @@ class PortStatus(models.TextChoices):
     FAULTY = "faulty", _("Неисправен")
 
 
-# class ProductionCountry(models.TextChoices):
-#     FOREIGN = "foreign", _("За рубежом")
-#     DOMESTIC = "domestic", _("Отечественный")
-
-
-class Countries(models.TextChoices):
-    UNITED_KINGDOM = "GB", _("Великобритания")
-    GERMANY = "DE", _("Германия")
-    DENMARK = "DK", _("Дания")
-    ISRAEL = "IL", _("Израиль")
-    IRELAND = "IE", _("Ирландия")
-    ITALY = "IT", _("Италия")
-    CANADA = "CA", _("Канада")
-    CHINA = "CN", _("Китай")
-    LATVIA = "LV", _("Латвия")
-    RUSSIA = "RU", _("Россия")
-    USA = "US", _("США")
-    TAIWAN = "TW", _("Тайвань")
-    FINLAND = "FI", _("Финляндия")
-    SWITZERLAND = "CH", _("Швейцария")
-    SWEDEN = "SE", _("Швеция")
-    SOUTH_KOREA = "KR", _("Южная Корея")
-    JAPAN = "JP", _("Япония")
-
-
 class MemoryType(models.TextChoices):
     DDR3 = 'DDR3', 'DDR3'
     DDR4 = 'DDR4', 'DDR4'
@@ -75,6 +50,37 @@ class MemoryType(models.TextChoices):
     LPDDR4 = 'LPDDR4', 'LPDDR4/4X'
     LPDDR5 = 'LPDDR5', 'LPDDR5/5X'
     OTHER = 'OTHER', 'Другой'
+    
+    
+class Country(models.Model):
+    """Справочник стран производства/регистрации."""
+    name = models.CharField(
+        max_length=100,
+        verbose_name=_("Название"),
+    )
+    code = models.CharField(
+        max_length=2,
+        verbose_name=_("Код ISO (2 символа)"),
+        help_text=_("Например: RU, US, CN"),
+    )
+
+    class Meta:
+        ordering = ["name"]
+        verbose_name = _("Страна")
+        verbose_name_plural = _("Страны")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["name"],
+                name="country_name_unique",
+            ),
+            models.UniqueConstraint(
+                fields=["code"],
+                name="country_code_unique",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.name} ({self.code})"
 
 
 class Vendor(models.Model):
@@ -82,11 +88,13 @@ class Vendor(models.Model):
         max_length=100,
         verbose_name=_("Название"),
     )
-    country = models.CharField(
-        choices=Countries,
-        max_length=100,
+    country = models.ForeignKey(
+        Country,
+        on_delete=models.PROTECT,
+        related_name="vendors",
         blank=True,
         null=True,
+        verbose_name=_("Страна"),
     )
 
     class Meta:
