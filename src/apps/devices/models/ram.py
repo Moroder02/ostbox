@@ -240,7 +240,7 @@ class RAM(models.Model):
         # Бизнес-правило: списанная память не может быть в сервере
         if self.status == self.RAMStatus.RETIRED and self.device:
             raise ValidationError({
-                'server': "Списанная память не может быть привязана к устройству."
+                'device': "Списанная память не может быть привязана к устройству."
             })
 
     def save(self, *args, **kwargs):

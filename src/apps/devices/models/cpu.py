@@ -2,7 +2,7 @@ from django.db import models
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
-from apps.commons.models import Vendor, Socket, MemoryType
+from apps.commons.models import Vendor, MemoryType
 from apps.devices.models import Device
 
 
@@ -26,12 +26,6 @@ class ProcessorModel(models.Model):
         max_length=100,
         blank=True,
         verbose_name="Part Number (P/N)",
-    )
-    socket = models.ForeignKey(
-        Socket,
-        on_delete=models.PROTECT,
-        related_name='processor_models',
-        verbose_name="Сокет",
     )
     cores = models.PositiveIntegerField(verbose_name="Ядра")
     threads = models.PositiveIntegerField(verbose_name="Потоки")
@@ -227,5 +221,5 @@ class Processor(models.Model):
     def __str__(self):
         return (
             f"{self.processor_model.vendor} {self.processor_model.model_name} "
-            f"({self.processor_model.cores}C/{self.processor_model.threads}T) - "
+            f"({self.processor_model.cores}C/{self.processor_model.threads}T) - {self.serial_number}"
         )

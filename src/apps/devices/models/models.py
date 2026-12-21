@@ -267,7 +267,7 @@ class PhysicalNetworkPort(models.Model):
                     and device_model_id != port_device_model_id
             ):
                 raise ValidationError({
-                    "network_port_model": _(
+                    "network_port_group": _(
                         "Модель порта не относится к модели этого устройства."
                     ),
                 })
