@@ -3,14 +3,13 @@ from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
 from apps.commons.models import Vendor, MemoryType, AbstractComponent
-from apps.devices.models import Device
 
 
 class ProcessorModel(models.Model):
     class Segments(models.TextChoices):
-        SERVER = 'SERVER', _('Серверный'),
-        DESKTOP = 'DESKTOP', _('Настольный'),
-        WORKSTATION = 'WORKSTATION', _('Рабочая станция'),
+        SERVER = 'SERVER', _('Серверный')
+        DESKTOP = 'DESKTOP', _('Настольный')
+        WORKSTATION = 'WORKSTATION', _('Рабочая станция')
         EMBEDDED = 'EMBEDDED', _('Встраиваемый')
 
     vendor = models.ForeignKey(

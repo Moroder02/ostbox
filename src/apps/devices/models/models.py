@@ -26,7 +26,7 @@ class DeviceModel(models.Model):
     )
     vendor = models.ForeignKey(
         Vendor,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name="device_models",
         verbose_name=_("Производитель"),
     )
@@ -79,7 +79,7 @@ class Device(models.Model):
 
     device_model = models.ForeignKey(
         DeviceModel,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name="devices",
         verbose_name=_("Модель устройства"),
     )
@@ -98,7 +98,7 @@ class Device(models.Model):
     )
     operating_system = models.ForeignKey(
         OperatingSystem,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         blank=True,
         null=True,
         related_name="devices",

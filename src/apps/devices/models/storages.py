@@ -3,7 +3,6 @@ from django.utils.translation import gettext_lazy as _
 from django.core.exceptions import ValidationError
 
 from apps.commons.models import Vendor, AbstractComponent, ComponentStatus
-from .models import Device
 
 
 class DiskModel(models.Model):
@@ -163,14 +162,10 @@ class Disk(AbstractComponent):
         verbose_name="Модель диска",
     )
 
-    class Meta:
+    class Meta(AbstractComponent.Meta):
         verbose_name = _("Физический диск")
         verbose_name_plural = _("Физические диски")
         ordering = ['disk_model__vendor', 'disk_model__model_name', 'serial_number']
-        indexes = [
-            models.Index(fields=['status', 'disk_model']),
-            models.Index(fields=['serial_number']),
-        ]
         indexes = [
             *AbstractComponent.Meta.indexes,
             models.Index(

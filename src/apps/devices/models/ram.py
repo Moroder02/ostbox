@@ -3,7 +3,6 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from apps.commons.models import MemoryType, Vendor, AbstractComponent
-from apps.devices.models import Device
 
 
 class RAMModel(models.Model):
@@ -15,7 +14,7 @@ class RAMModel(models.Model):
         LRDIMM = 'LRDIMM', 'LRDIMM (Load-Reduced DIMM, серверные)'
         MCRDIMM = 'MCRDIMM', 'MCRDIMM (Multiplexer Clocked, DDR5 серверные)'
 
-    vendor = models.ForeignKey(Vendor, on_delete=models.PROTECT)
+    vendor = models.ForeignKey(Vendor, on_delete=models.PROTECT, verbose_name="Производитель")
     
     model_name = models.CharField(
         max_length=100,
@@ -45,28 +44,7 @@ class RAMModel(models.Model):
         choices=FormFactor,
         verbose_name="Форм-фактор",
     )
-    # ecc_type = models.CharField(
-    #     max_length=15,
-    #     choices=ECCType.choices,
-    #     default=ECCType.NONE,
-    #     verbose_name="Тип ECC",
-    # )
 
-    # Дополнительные характеристики
-    # rank = models.CharField(
-    #     max_length=10,
-    #     blank=True,
-    #     verbose_name="Ранговость",
-    #     help_text="Например: 1Rx8, 2Rx8, 1Rx4, 2Rx4",
-    # )
-    # voltage_v = models.DecimalField(
-    #     max_digits=3,
-    #     decimal_places=2,
-    #     null=True,
-    #     blank=True,
-    #     verbose_name="Напряжение (В)",
-    #     help_text="Например: 1.20, 1.35, 1.10",
-    # )
     latency_cl = models.PositiveIntegerField(
         null=True,
         blank=True,
@@ -100,14 +78,6 @@ class RAMModel(models.Model):
                 condition=models.Q(capacity_gb__gt=0),
                 name='ram_capacity_positive',
             ),
-            # # RDIMM/LRDIMM должны быть ECC
-            # models.CheckConstraint(
-            #     condition=(
-            #             ~models.Q(form_factor__in=['RDIMM', 'LRDIMM', 'MCRDIMM'])
-            #             | models.Q(ecc_type__in=['ECC_REG', 'ECC_LR'])
-            #     ),
-            #     name='ram_registered_must_be_ecc',
-            # ),
         ]
 
     def clean(self):
@@ -116,8 +86,6 @@ class RAMModel(models.Model):
         # Нормализация
         if self.memory_type:
             self.memory_type = self.memory_type.strip().upper()
-        # if self.rank:
-        #     self.rank = self.rank.strip().upper()
 
         # Валидация скорости
         if self.memory_speed_mts is not None:
@@ -130,26 +98,17 @@ class RAMModel(models.Model):
                     'memory_speed_mts': "Скорость памяти выглядит нереалистично высокой."
                 })
 
-        # # Валидация ECC для серверных форм-факторов
-        # if self.form_factor in ['RDIMM', 'LRDIMM', 'MCRDIMM']:
-        #     if self.ecc_type not in ['ECC_REG', 'ECC_LR']:
-        #         raise ValidationError({
-        #             'ecc_type': "Серверные модули (RDIMM/LRDIMM/MCRDIMM) должны быть ECC."
-        #         })
-
     def __str__(self):
         parts = [
-            self.vendor,
+            self.vendor.name,
             self.model_name,
             f"{self.capacity_gb}GB",
             f"{self.memory_type}-{self.memory_speed_mts}",
         ]
-        # if self.ecc_type != self.ECCType.NONE:
-        #     parts.append(self.get_ecc_type_display())
         return " ".join(parts)
 
 
-class RAM(models.Model):
+class RAM(AbstractComponent):
 
     ram_model = models.ForeignKey(
         RAMModel,
