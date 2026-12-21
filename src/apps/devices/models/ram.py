@@ -1,7 +1,7 @@
 from django.db import models
 from django.core.exceptions import ValidationError
 
-from apps.commons.models import MemoryType
+from apps.commons.models import MemoryType, Vendor
 from apps.devices.models import Device
 
 
@@ -14,17 +14,8 @@ class RAMModel(models.Model):
         LRDIMM = 'LRDIMM', 'LRDIMM (Load-Reduced DIMM, серверные)'
         MCRDIMM = 'MCRDIMM', 'MCRDIMM (Multiplexer Clocked, DDR5 серверные)'
 
-    # class ECCType(models.TextChoices):
-    #     NONE = 'NONE', 'Non-ECC'
-    #     ECC = 'ECC', 'ECC (Unbuffered ECC)'
-    #     ECC_REGISTERED = 'ECC_REG', 'ECC Registered (RDIMM)'
-    #     ECC_LOAD_REDUCED = 'ECC_LR', 'ECC Load-Reduced (LRDIMM)'
-
-    vendor = models.CharField(
-        max_length=100,
-        verbose_name="Производитель",
-        help_text="Samsung, Micron, SK Hynix, Kingston и т.д.",
-    )
+    vendor = models.ForeignKey(Vendor, on_delete=models.PROTECT)
+    
     model_name = models.CharField(
         max_length=100,
         verbose_name="Модель",
