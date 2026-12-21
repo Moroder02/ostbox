@@ -4,7 +4,7 @@ from django import forms
 from django.db.models import Q
 
 from .models import Device, DiskModel, Disk
-from apps.commons.models import DeviceKind, Protocol, OperatingSystem, Vendor, Socket, MemoryType
+from apps.commons.models import DeviceKind, Protocol, OperatingSystem, Vendor, MemoryType, ComponentStatus
 from .models import ProcessorModel
 
 
@@ -84,9 +84,8 @@ class DiskModelFilter(django_filters.FilterSet):
 
 class DiskFilter(django_filters.FilterSet):
     vendor = django_filters.ModelMultipleChoiceFilter(
-        queryset=Vendor.objects.filter(
-            pk__in=DiskModel.objects.values_list('vendor_id', flat=True)
-        ).order_by('name'),
+        # queryset=Vendor.objects.filter(pk__in=DiskModel.objects.values_list('vendor_id', flat=True)).order_by('name'),
+        queryset=Vendor.objects.filter(diskmodel__isnull=False).distinct().order_by("name"),
         field_name='disk_model__vendor',
         label='Вендор',
         widget=forms.SelectMultiple(attrs={
@@ -94,7 +93,7 @@ class DiskFilter(django_filters.FilterSet):
         })
     )
     status = django_filters.MultipleChoiceFilter(
-        choices=Disk.DiskStatus.choices,
+        choices=ComponentStatus.choices,
         field_name='status',
         label='Статус',
         widget=forms.CheckboxSelectMultiple(attrs={
@@ -130,11 +129,7 @@ class ProcessorModelFilter(django_filters.FilterSet):
         label='Производитель',
         widget=forms.CheckboxSelectMultiple(attrs={'class': 'form-check-input'}),
     )
-    socket = django_filters.ModelMultipleChoiceFilter(
-        queryset=Socket.objects.all(),
-        label='Сокет',
-        widget=forms.CheckboxSelectMultiple(attrs={'class': 'form-check-input'}),
-    )
+
     memory_type = django_filters.MultipleChoiceFilter(
         choices=MemoryType.choices,
         label='Тип памяти',
@@ -179,8 +174,7 @@ class ProcessorModelFilter(django_filters.FilterSet):
         return queryset.filter(
             Q(model_name__icontains=value) |
             Q(part_number__icontains=value) |
-            Q(vendor__name__icontains=value) |
-            Q(socket__name__icontains=value)
+            Q(vendor__name__icontains=value)
         ).distinct()
 
     class Meta:

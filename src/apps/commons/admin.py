@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from apps.commons.models import OperatingSystem, Protocol, Socket, Vendor
+from apps.commons.models import OperatingSystem, Protocol, Vendor
 
 
 # Register your models here.
@@ -11,11 +11,6 @@ class OperatingSystemAdmin(admin.ModelAdmin):
 
 @admin.register(Protocol)
 class ProtocolAdmin(admin.ModelAdmin):
-    pass
-
-
-@admin.register(Socket)
-class SocketAdmin(admin.ModelAdmin):
     pass
 
 
