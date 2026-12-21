@@ -201,3 +201,4 @@ class RAM(models.Model):
     def __str__(self):
         sn = self.serial_number or _("б/н")
         return f"{self.ram_model} - SN: {sn}"
+    
