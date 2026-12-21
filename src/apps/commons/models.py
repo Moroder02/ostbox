@@ -44,12 +44,12 @@ class PortStatus(models.TextChoices):
 
 
 class MemoryType(models.TextChoices):
-    DDR3 = 'DDR3', 'DDR3'
-    DDR4 = 'DDR4', 'DDR4'
-    DDR5 = 'DDR5', 'DDR5'
-    LPDDR4 = 'LPDDR4', 'LPDDR4/4X'
-    LPDDR5 = 'LPDDR5', 'LPDDR5/5X'
-    OTHER = 'OTHER', 'Другой'
+    DDR3 = "DDR3", _("DDR3")
+    DDR4 = "DDR4", _("DDR4")
+    DDR5 = "DDR5", _("DDR5")
+    LPDDR4 = "LPDDR4", _("LPDDR4/4X")
+    LPDDR5 = "LPDDR5", _("LPDDR5/5X")
+    OTHER = "OTHER", _("Другой")
     
     
 class Country(models.Model):
