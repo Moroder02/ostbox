@@ -6,19 +6,10 @@ from django.utils.translation import gettext_lazy as _
 
 
 def get_current_year() -> int:
-    """Ленивое вычисление текущего года.
-
-    Возвращает актуальное значение при каждом обращении, поэтому валидаторы
-    не «устаревают» в долгих процессах (dev-сервер с autoreload, Celery-воркеры,
-    shell-сессии), где модульная константа froze'лась бы на моменте импорта.
-    """
     return timezone.now().year
 
 
-# Обратная совместимость: CURRENT_YEAR остаётся импортируемым, но теперь это
-# функция. Использование: MaxValueValidator(CURRENT_YEAR()).
 CURRENT_YEAR = get_current_year
-
 MIN_YEAR = 1900
 
 
@@ -33,7 +24,6 @@ class DeviceKind(models.TextChoices):
 
 
 class PortPhysicalType(models.TextChoices):
-    # Единый стиль: имя и значение в верхнем регистре
     # Медные порты
     RJ45_FE = "RJ45_FE", _("RJ-45 (Fast Ethernet 10/100 Mbps)")
     RJ45_GE = "RJ45_GE", _("RJ-45 (Gigabit Ethernet 1 Gbps)")
@@ -54,7 +44,6 @@ class PortPhysicalType(models.TextChoices):
 
 
 class PortStatus(models.TextChoices):
-    # Единый стиль: имя и значение в верхнем регистре
     ACTIVE = "ACTIVE", _("Активен")
     INACTIVE = "INACTIVE", _("Неактивен")
     DISABLED = "DISABLED", _("Отключен (Admin Down)")
@@ -63,7 +52,6 @@ class PortStatus(models.TextChoices):
 
 
 class MemoryType(models.TextChoices):
-    # Единый стиль: имя и значение в верхнем регистре
     DDR3 = "DDR3", _("DDR3")
     DDR4 = "DDR4", _("DDR4")
     DDR5 = "DDR5", _("DDR5")
@@ -165,7 +153,6 @@ class Protocol(models.Model):
 
 
 class ComponentStatus(models.TextChoices):
-    # Единый стиль: имя и значение в верхнем регистре
     ACTIVE = "ACTIVE", _("В эксплуатации")
     SPARE = "SPARE", _("В резерве (ЗИП)")
     FAULTY = "FAULTY", _("Неисправен")
@@ -173,16 +160,13 @@ class ComponentStatus(models.TextChoices):
 
 
 class AbstractComponent(models.Model):
-    """
-    Базовая абстрактная модель для физических комплектующих
-    (процессоры, модули памяти, диски и т.д.).
-    """
 
     serial_number = models.CharField(
         max_length=100,
         blank=True,
         verbose_name=_("Серийный номер"),
     )
+
     inventory_number = models.CharField(
         max_length=64,
         blank=True,
@@ -190,12 +174,14 @@ class AbstractComponent(models.Model):
         verbose_name=_("Инвентарный номер"),
         help_text=_("Внутренний номер учета организации"),
     )
+
     status = models.CharField(
         max_length=16,
         choices=ComponentStatus,
         default=ComponentStatus.SPARE,
         verbose_name=_("Статус"),
     )
+
     device = models.ForeignKey(
         "devices.Device",
         on_delete=models.SET_NULL,
@@ -235,7 +221,6 @@ class AbstractComponent(models.Model):
 
     def _normalize_identifiers(self):
         """Единая нормализация идентификаторов (приведение к верхнему регистру).
-
         Пустые/отсутствующие значения приводятся к "" (поле не допускает NULL),
         чтобы не смешивать NULL и пустую строку.
         """

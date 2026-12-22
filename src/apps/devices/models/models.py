@@ -172,11 +172,6 @@ class Device(models.Model):
         return reverse('devices:device-detail', kwargs={'pk': self.pk})
 
     def __str__(self):
-        # identifier = (
-        #         self.serial_number
-        #         or self.inventory_number
-        #         or f"id={self.pk}"
-        # )
         return f"{self.device_model.vendor} {self.device_model.part_number}"
 
 
