@@ -10,7 +10,7 @@ from apps.commons.models import (
     Protocol,
     DeviceKind,
     MIN_YEAR,
-    CURRENT_YEAR,
+    get_current_year,
     Vendor,
     PortPhysicalType,
     PortStatus
@@ -41,7 +41,7 @@ class DeviceModel(models.Model):
         null=True,
         validators=[
             MinValueValidator(MIN_YEAR),
-            MaxValueValidator(CURRENT_YEAR),
+            MaxValueValidator(get_current_year()),
         ],
         verbose_name=_("Год производства"),
         help_text=_("Год производства модели"),
@@ -109,7 +109,7 @@ class Device(models.Model):
         null=True,
         validators=[
             MinValueValidator(MIN_YEAR),
-            MaxValueValidator(CURRENT_YEAR + 1),
+            MaxValueValidator(get_current_year() + 1),
         ],
         verbose_name=_("Год приобретения"),
         help_text=_("Год приобретения устройства"),
