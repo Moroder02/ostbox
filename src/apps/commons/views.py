@@ -46,12 +46,12 @@ def vendor_manage(request, pk=None):
     }
 
     # Use the same template for both operations
-    return render(request, 'devices/../../templates/commons/vendors/vendor_form.html', context)
+    return render(request, 'commons/vendors/vendor_form.html', context)
 
 
 def vendor_detail(request, pk):
     vendor = get_object_or_404(Vendor, pk=pk)
-    return render(request, 'devices/../../templates/commons/vendors/vendor_detail.html', {'vendor': vendor})
+    return render(request, 'commons/vendors/vendor_detail.html', {'vendor': vendor})
 
 
 def vendor_delete(request, pk):
@@ -66,5 +66,5 @@ def vendor_delete(request, pk):
         messages.success(request, 'Vendor deleted successfully.')
         return redirect('devices:vendor-list')
 
-    return render(request, 'devices/../../templates/commons/vendors/vendor_confirm_delete.html', {'vendor': vendor})
+    return render(request, 'commons/vendors/vendor_confirm_delete.html', {'vendor': vendor})
 
