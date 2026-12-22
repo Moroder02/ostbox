@@ -1,5 +1,5 @@
 from django import forms
-from apps.devices.models.models import Vendor
+from .models import Vendor, Country, OperatingSystem
 
 
 class VendorForm(forms.ModelForm):
@@ -13,3 +13,17 @@ class VendorForm(forms.ModelForm):
             'name': forms.TextInput(attrs={'class': 'form-control'}),
             'country': forms.Select(attrs={'class': 'form-control'}),
         }
+        
+        
+class CountryForm(forms.ModelForm):
+    class Meta:
+        model = Country
+        fields = ['name']
+        widgets = {'name': forms.TextInput(attrs={'class': 'form-control'})}
+
+
+class OperatingSystemForm(forms.ModelForm):
+    class Meta:
+        model = OperatingSystem
+        fields = ['name']
+        widgets = {'name': forms.TextInput(attrs={'class': 'form-control'})}
