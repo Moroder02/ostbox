@@ -1,0 +1,49 @@
+{% extends 'layouts/list_filter_layout.html' %}
+
+{% partialdef searching %}
+    {% for obj in objects %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><a href="{% url url_detail obj.pk %}">{{ obj.name }}</a></td>
+            {% block table_row_extra %}{% endblock %}
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="100%">Нет данных</td>
+        </tr>
+    {% endfor %}
+{% endpartialdef searching %}
+
+{% block side %}
+    <div class="mb-3">
+        <label class="form-label">Поиск</label>
+        {{ filter.form.search }}
+    </div>
+    {% block extra_filters %}{% endblock %}
+{% endblock %}
+
+{% block content_title %}{{ list_title }}{% endblock %}
+
+{% block table %}
+    <thead>
+        <tr>
+            <th>№</th>
+            <th>Название</th>
+            {% block table_header_extra %}{% endblock %}
+        </tr>
+    </thead>
+    <tbody id="search-results">
+        {% partial searching %}
+    </tbody>
+{% endblock %}
+
+{% block modals %}
+    {% include 'commons/generic/inc/_create_modal.html' %}
+    {% if form.errors %}
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            new bootstrap.Modal(document.getElementById('createModal')).show();
+        });
+    </script>
+    {% endif %}
+{% endblock %}

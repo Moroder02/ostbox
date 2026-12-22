@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Удаление: {{ verbose_name }}{% endblock %}
+
+{% block content %}
+<h2>Удаление: {{ verbose_name }}</h2>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<p>Вы уверены, что хотите удалить «{{ object }}»?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <p><strong>Название:</strong> {{ object }}</p>
+    <button type="submit" class="btn btn-danger">Подтвердить удаление</button>
+    <a href="{% url url_detail object.pk %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

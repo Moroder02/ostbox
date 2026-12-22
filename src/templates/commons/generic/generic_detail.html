@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ object }}{% endblock %}
+
+{% block content %}
+<h2>{{ verbose_name }}: {{ object }}</h2>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert"
+             hx-get="" hx-trigger="load delay:5s" hx-swap="none"
+             hx-on::trigger="bootstrap.Alert.getOrCreateInstance(this).close()">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<dl class="row">
+    <dt class="col-sm-3">Название:</dt>
+    <dd class="col-sm-9">{{ object.name }}</dd>
+
+    {% block extra_fields %}{% endblock %}
+</dl>
+
+<a href="{% url url_update object.pk %}" class="btn btn-primary">Редактировать</a>
+<button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">Удалить</button>
+<a href="{% url url_list %}" class="btn btn-secondary">К списку</a>
+{% endblock %}
+
+{% block modals %}
+    {% include 'commons/generic/inc/_delete_modal.html' %}
+{% endblock %}

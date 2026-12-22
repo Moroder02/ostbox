@@ -1,55 +1,6 @@
-{% extends 'base.html' %}
+{% extends 'commons/generic/generic_detail.html' %}
 
-{% block title %}{{ vendor.name }}{% endblock %}
-
-{% block content %}
-    <div class="container mt-4">
-        <div class="row">
-            <div class="col-md-8">
-                <h2>Vendor Details</h2>
-
-                {% if messages %}
-                    {% for message in messages %}
-                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
-                             role="alert"
-                             hx-trigger="load delay:5s"
-                             hx-on::trigger="bootstrap.Alert.getOrCreateInstance(this).close()"
-                        >
-                            {# Через 5 сек. после загрузки (load delay:5s) htmx генерирует внутреннее событие trigger. #}
-                            {# Атрибут hx-on::trigger ловит его и запускает плавное закрытие Bootstrap #}
-                            {{ message }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    {% endfor %}
-                {% endif %}
-
-                <table class="table table-borderless">
-                    <tr>
-                        <th>Name:</th>
-                        <td>{{ vendor.name }}</td>
-                    </tr>
-                    <!-- <tr>
-                        <th>Production:</th>
-                        <td>{{ vendor.get_production_display }}</td>
-                    </tr> -->
-                    <tr>
-                        <th>Country:</th>
-                        <td>{{ vendor.country }}</td>
-                    </tr>
-                </table>
-
-                <div class="mt-3">
-                    <a href="{% url 'commons:vendor-update' vendor.pk %}" class="btn btn-primary">Редактировать</a>
-                    {# Кнопка открывает модальное окно подтверждения удаления. #}
-                    <button type="button" class="btn btn-danger"
-                            data-bs-toggle="modal" data-bs-target="#modal-vendor-delete">Удалить</button>
-                    <a href="{% url 'commons:vendor-list' %}" class="btn btn-secondary">Список производителей</a>
-                </div>
-            </div>
-        </div>
-    </div>
-{% endblock %}
-
-{% block modals %}
-    {% include 'commons/vendors/inc/_vendor_delete_modal.html' %}
+{% block extra_fields %}
+    <dt class="col-sm-3">Страна:</dt>
+    <dd class="col-sm-9">{{ object.country|default:"—" }}</dd>
 {% endblock %}
