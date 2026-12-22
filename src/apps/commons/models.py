@@ -6,10 +6,19 @@ from django.utils.translation import gettext_lazy as _
 
 
 def get_current_year() -> int:
+    """Ленивое вычисление текущего года.
+
+    Возвращает актуальное значение при каждом обращении, поэтому валидаторы
+    не «устаревают» в долгих процессах (dev-сервер с autoreload, Celery-воркеры,
+    shell-сессии), где модульная константа froze'лась бы на моменте импорта.
+    """
     return timezone.now().year
 
 
+# Обратная совместимость: CURRENT_YEAR остаётся импортируемым, но теперь это
+# функция. Использование: MaxValueValidator(CURRENT_YEAR()).
 CURRENT_YEAR = get_current_year
+
 MIN_YEAR = 1900
 
 
@@ -24,6 +33,7 @@ class DeviceKind(models.TextChoices):
 
 
 class PortPhysicalType(models.TextChoices):
+    # Единый стиль: имя и значение в верхнем регистре
     # Медные порты
     RJ45_FE = "RJ45_FE", _("RJ-45 (Fast Ethernet 10/100 Mbps)")
     RJ45_GE = "RJ45_GE", _("RJ-45 (Gigabit Ethernet 1 Gbps)")
@@ -52,6 +62,7 @@ class PortStatus(models.TextChoices):
 
 
 class MemoryType(models.TextChoices):
+    # Единый стиль: имя и значение в верхнем регистре
     DDR3 = "DDR3", _("DDR3")
     DDR4 = "DDR4", _("DDR4")
     DDR5 = "DDR5", _("DDR5")
@@ -153,6 +164,7 @@ class Protocol(models.Model):
 
 
 class ComponentStatus(models.TextChoices):
+    # Единый стиль: имя и значение в верхнем регистре
     ACTIVE = "ACTIVE", _("В эксплуатации")
     SPARE = "SPARE", _("В резерве (ЗИП)")
     FAULTY = "FAULTY", _("Неисправен")

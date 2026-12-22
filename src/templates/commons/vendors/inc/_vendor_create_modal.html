@@ -13,10 +13,25 @@
                 </div>
                 <form action="{% url 'commons:vendor-create' %}" method="post">
                     {% csrf_token %}
+                    {# Обработка ошибок формы при создании через модалку #}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger mb-3">
+                            {% for error in form.non_field_errors %}
+                                <div>{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
                     <div class="block-content fs-sm text-light mb-3">
                         <div class="mb-3">
                             <label for="name" class="mb-2">{{ form.name.label }}</label>
                             {{ form.name }}
+                            {% if form.name.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.name.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
                         </div>
                         <!-- <div class="mb-3">
                             <label for="production" class="mb-2">{{ form.production.label }}</label>
@@ -25,6 +40,13 @@
                         <div class="mb-3">
                             <label for="country" class="mb-2">{{ form.country.label }}</label>
                             {{ form.country }}
+                            {% if form.country.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.country.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
                         </div>
                     </div>
                     <div class="block-content block-content-full text-end bg-body">
