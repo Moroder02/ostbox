@@ -15,6 +15,17 @@
         {% endfor %}
     {% endif %}
     
+    {# Ошибки формы (например, CSRF/метод) показываем вместо тихого перерендера страницы #}
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            {% for field, errors in form.errors.items %}
+                {% for error in errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+    {% endif %}
+    
     <p>Are you sure you want to delete the vendor "{{ vendor.name }}"?</p>
     
     <form method="post">
@@ -24,7 +35,7 @@
         </p>
         
         <button type="submit" class="btn btn-danger">Confirm Delete</button>
-        <a href="{% url 'devices:vendor-delete' vendor.pk %}" class="btn btn-secondary">Cancel</a>
+        <a href="{% url 'commons:vendor-detail' vendor.pk %}" class="btn btn-secondary">Cancel</a>
     </form>
 </div>
 {% endblock %}

@@ -12,10 +12,15 @@ def vendor_list(request):
         request.GET,
         queryset=Vendor.objects.all()
     )
+    form = VendorForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        vendor = form.save()
+        messages.success(request, 'Vendor created successfully.')
+        return redirect('commons:vendor-detail', vendor.pk)
     context = {
         'filter': vendors_filter,
         'vendors': vendors_filter.qs,
-        'form': VendorForm(),
+        'form': form,
         'selected_countries': request.GET.getlist('country'),
     }
     if request.htmx:
@@ -62,7 +67,7 @@ def vendor_delete(request, pk):
             return HttpResponse("", status=200)  # Возвращаем пустой ответ, htmx удалит строку
 
         messages.success(request, 'Vendor deleted successfully.')
-        return redirect('devices:vendor-list')
+        return redirect('commons:vendor-list')
 
     return render(request, 'commons/vendors/vendor_confirm_delete.html', {'vendor': vendor})
 
