@@ -7,11 +7,9 @@ class VendorForm(forms.ModelForm):
         model = Vendor
         fields = [
             'name',
-            # 'production',
             'country'
         ]
         widgets = {
             'name': forms.TextInput(attrs={'class': 'form-control'}),
-            # 'production': forms.Select(attrs={'class': 'form-control'}),
             'country': forms.Select(attrs={'class': 'form-control'}),
         }

@@ -45,7 +45,6 @@ def vendor_manage(request, pk=None):
         'vendors': vendors
     }
 
-    # Use the same template for both operations
     return render(request, 'commons/vendors/vendor_form.html', context)
 
 
@@ -59,7 +58,6 @@ def vendor_delete(request, pk):
     if request.method == 'POST':
         vendor.delete()
 
-        # Проверяем, пришел ли запрос от htmx
         if request.headers.get('HX-Request'):
             return HttpResponse("", status=200)  # Возвращаем пустой ответ, htmx удалит строку
 

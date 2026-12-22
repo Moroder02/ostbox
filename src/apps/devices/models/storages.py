@@ -61,12 +61,6 @@ class DiskModel(models.Model):
         choices=FormFactor,
         verbose_name="Форм-фактор",
     )
-    # rotation_rpm = models.PositiveIntegerField(
-    #     null=True,
-    #     blank=True,
-    #     verbose_name="Скорость вращения (об/мин)",
-    #     help_text="Заполняется только для HDD",
-    # )
     device_class = models.CharField(
         max_length=20,
         choices=DeviceClass,
