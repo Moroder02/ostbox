@@ -54,7 +54,6 @@ class PortPhysicalType(models.TextChoices):
 
 
 class PortStatus(models.TextChoices):
-    # Единый стиль: имя и значение в верхнем регистре
     ACTIVE = "ACTIVE", _("Активен")
     INACTIVE = "INACTIVE", _("Неактивен")
     DISABLED = "DISABLED", _("Отключен (Admin Down)")
@@ -173,16 +172,13 @@ class ComponentStatus(models.TextChoices):
 
 
 class AbstractComponent(models.Model):
-    """
-    Базовая абстрактная модель для физических комплектующих
-    (процессоры, модули памяти, диски и т.д.).
-    """
 
     serial_number = models.CharField(
         max_length=100,
         blank=True,
         verbose_name=_("Серийный номер"),
     )
+
     inventory_number = models.CharField(
         max_length=64,
         blank=True,
@@ -190,12 +186,14 @@ class AbstractComponent(models.Model):
         verbose_name=_("Инвентарный номер"),
         help_text=_("Внутренний номер учета организации"),
     )
+
     status = models.CharField(
         max_length=16,
         choices=ComponentStatus,
         default=ComponentStatus.SPARE,
         verbose_name=_("Статус"),
     )
+
     device = models.ForeignKey(
         "devices.Device",
         on_delete=models.SET_NULL,
@@ -235,7 +233,6 @@ class AbstractComponent(models.Model):
 
     def _normalize_identifiers(self):
         """Единая нормализация идентификаторов (приведение к верхнему регистру).
-
         Пустые/отсутствующие значения приводятся к "" (поле не допускает NULL),
         чтобы не смешивать NULL и пустую строку.
         """
